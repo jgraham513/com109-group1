@@ -1,52 +1,259 @@
-<html>
-    <head>
-        <link rel="stylesheet" href="../CSS/style.css">
-    </head>
-    <body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gusteau's Restaurant</title>
+    <link rel="stylesheet" href="../CSS/HomePage.css">
+    <link rel="stylesheet" href="../CSS/About_Us.css">
+</head>
+<body>
 
-        <!-- Hero -->
-        <div class="hero">
-            <h1>Gusteau's</h1>
-            <p>"Anyone Can Cook!"</p>
-        </div>
+<<<<<<< HEAD
+    <header id="main-header">
+        <div class="container nav-container">
+=======
+<head>
 
-        <!-- Our Story -->
-        <div class="section">
-            <h2>Our Story</h2>
-            <p>Founded by the legendary Auguste Gusteau, our restaurant has been the 
-            heart of Parisian fine dining. With 5 Michelin stars and a philosophy that 
-            welcomes all, Gusteau's is more than a restaurant — it is a dream.</p>
-        </div>
-
-        <!-- Meet the Chefs -->
-        <div class="section">
-            <h2>Meet the Chefs</h2>
-            <div class="chef-cards">
-                <div class="card">
-                    <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Auguste Gusteau">
-                    <h3>Auguste Gusteau</h3>
-                    <p>Founder & Visionary</p>
-                </div>
-                <div class="card">
-                    <img src="../Resources/Colour Scheme/chefs/remy.png" alt="Remy">
-                    <h3>Remy</h3>
-                    <p>Head Chef</p>
-                </div>
-                <div class="card">
-                    <img src="../Resources/Colour Scheme/chefs/linguini.png" alt="Alfredo Linguini">
-                    <h3>Alfredo Linguini</h3>
-                    <p>Chef</p>
-                </div>
+    <header id="main-header">
+        <div class="container nav-container">
+            <link rel="stylesheet" href="../CSS/HomePage.css">
+>>>>>>> 8cebeeb8b55f05476171813819f23bc2c7f50424
+            <h1 class="logo">GUSTEAU'S</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="Home.html">Home</a></li>
+                    <li><a href="Menu.html">Menu</a></li>
+                    <li><a href="About_Us.html">Our Story</a></li>
+                    <li><a href="Reservations.html">Reservations</a></li>
+                    <li><a href="Gallery.html">Gallery</a></li>
+                </ul>
+            </nav>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
             </div>
         </div>
+    </header>
 
-        <!-- Our Philosophy -->
-        <div class="philosophy">
-            <h2>Our Philosophy</h2>
-            <p>We believe that great food knows no boundaries. Whether you are a seasoned 
-            chef or a first-time cook, the kitchen is a place for everyone. 
-            As Gusteau always said — <em>"Anyone can cook!"</em></p>
+<<<<<<< HEAD
+    <!-- Our Story -->
+    <div class="section">
+        <h2>Our Story</h2>
+        <p>Founded by the legendary Auguste Gusteau, our restaurant has been the 
+        heart of Parisian fine dining. With 5 Michelin stars and a philosophy that 
+        welcomes all, Gusteau's is more than a restaurant — it is a dream.</p>
+=======
+    <style>
+        /* Colour Variables */
+        :root {
+            --gusteaus-red: #C21807;
+            --chefs-copper: #B87333;
+            --parisian-stone: #D3CFC3;
+            --old-paris-night: #1A2B4C;
+            --provencal-herb: #5A8D6E;
+            --linen-beige: #F5F0E6;
+            --roasted-garlic: #8D6E63;
+        }
+
+
+
+        body {
+            background-color: var(--linen-beige);
+            color: var(--old-paris-night);
+            font-family: Georgia, serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+            background-color: var(--old-paris-night);
+            color: var(--linen-beige);
+
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero h1 {
+            font-size: 3em;
+            color: var(--chefs-copper);
+            margin-bottom: 10px;
+            /* Adds a little space between the title and quote */
+            display: block;
+        }
+
+        .hero p {
+            font-style: italic;
+            font-size: 1.3em;
+            color: var(--parisian-stone);
+            margin-top: 0;
+            display: block;
+        }
+
+        /* General Sections */
+        .section {
+            max-width: 900px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .section h2 {
+            border-bottom: 2px solid var(--gusteaus-red);
+            padding-bottom: 10px;
+            color: var(--gusteaus-red);
+        }
+
+        .section p {
+            color: var(--roasted-garlic);
+        }
+
+        /* Chef Cards */
+        .chef-cards {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .card {
+            background-color: var(--old-paris-night);
+            color: var(--linen-beige);
+            padding: 20px;
+            border-radius: 8px;
+            width: 200px;
+            text-align: center;
+            border: 2px solid var(--chefs-copper);
+        }
+
+        .card h3 {
+            color: var(--chefs-copper);
+        }
+
+        .card img {
+            width: 100%;
+            border-radius: 50%;
+            margin-bottom: 10px;
+            border: 2px solid var(--chefs-copper);
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            background-color: var(--parisian-stone);
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .philosophy h2 {
+            color: var(--gusteaus-red);
+        }
+
+        .philosophy p {
+            max-width: 700px;
+            margin: 0 auto;
+            color: var(--old-paris-night);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Hero -->
+    <div class="hero">
+        <h1>Gusteau's</h1>
+        <p>"Anyone Can Cook!"</p>
+    </div>
+
+    <!-- Our Story -->
+    <div class="section">
+        <h2>Our Story</h2>
+        <p>Founded by the legendary Auguste Gusteau, our restaurant has been the
+            heart of Parisian fine dining. With 5 Michelin stars and a philosophy that
+            welcomes all, Gusteau's is more than a restaurant — it is a dream.</p>
+>>>>>>> 8cebeeb8b55f05476171813819f23bc2c7f50424
+    </div>
+
+    <!-- Meet the Chefs -->
+    <div class="section">
+        <h2>Meet the Chefs</h2>
+        <div class="chef-cards">
+            <div class="card">
+                <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Auguste Gusteau">
+                <h3>Auguste Gusteau</h3>
+                <p>Founder & Visionary</p>
+            </div>
+            <div class="card">
+                <img src="../Resources/Colour Scheme/chefs/remy.png" alt="Remy">
+                <h3>Remy</h3>
+                <p>Head Chef</p>
+            </div>
+            <div class="card">
+                <img src="../Resources/Colour Scheme/chefs/linguini.png" alt="Alfredo Linguini">
+                <h3>Alfredo Linguini</h3>
+                <p>Chef</p>
+            </div>
+<<<<<<< HEAD
+            <div class="card">
+                <img src="../Resources/Colour Scheme/chefs/janeane.png" alt="Janeane Garofalo">
+                <h3>Janeane Garofalo</h3>
+                <p>Chef</p>
+            </div>            
         </div>
+    </div>
 
-    </body>
+    <!-- Our Philosophy -->
+    <div class="philosophy">
+        <h2>Our Philosophy</h2>
+        <p>We believe that great food knows no boundaries. Whether you are a seasoned 
+        chef or a first-time cook, the kitchen is a place for everyone. 
+        As Gusteau always said — <em>"Anyone can cook!"</em></p>
+    </div>
+
+    <footer id="contact">
+        <div class="container footer-container">
+            <div class="footer-col">
+                <h4>CONTACT US</h4>
+                <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+                <p>+33 1 23 45 67 89</p>
+                <p>reservations@gusteaus.fr</p>
+            </div>
+            <div class="footer-col center-col">
+                <h2 class="footer-motto">ANYONE CAN COOK</h2>
+                <div class="social-icons">
+                    <span>FB</span> | <span>IG</span> | <span>TW</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>HOURS</h4>
+                <p>Lunch: 11:30 AM - 2:00 PM</p>
+                <p>Dinner: 5:30 PM - 10:30 PM</p>
+                <p>Closed Mondays</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gusteau's Restaurant. Design inspired by Ratatouille.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>    
+=======
+        </div>
+    </div>
+
+    <!-- Our Philosophy -->
+    <div class="philosophy">
+        <h2>Our Philosophy</h2>
+        <p>We believe that great food knows no boundaries. Whether you are a seasoned
+            chef or a first-time cook, the kitchen is a place for everyone.
+            As Gusteau always said — <em>"Anyone can cook!"</em></p>
+    </div>
+
+</body>
+
+>>>>>>> 8cebeeb8b55f05476171813819f23bc2c7f50424
 </html>
