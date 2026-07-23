@@ -1,0 +1,8 @@
+Private Events Banner
+    <section id="events" class="private-events">
+        <div class="container events-content">
+            <h2>PRIVATE EVENTS</h2>
+            <p>Host your next gathering in the warm, inviting atmosphere of Gusteau's.</p>
+            <button class="btn-primary">INQUIRE NOW</button>
+        </div>
+    </section>
