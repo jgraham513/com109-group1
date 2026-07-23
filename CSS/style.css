@@ -1,0 +1,91 @@
+/* Colour Variables */
+:root {
+    --gusteaus-red: #C21807;
+    --chefs-copper: #B87333;
+    --parisian-stone: #D3CFC3;
+    --old-paris-night: #1A2B4C;
+    --provencal-herb: #5A8D6E;
+    --linen-beige: #F5F0E6;
+    --roasted-garlic: #8D6E63;
+}
+
+body {
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+    font-family: Georgia, serif;
+    margin: 0;
+    padding: 0;
+}
+
+/* Hero Section */
+.hero {
+    text-align: center;
+    padding: 60px 20px;
+    background-color: var(--old-paris-night);
+    color: var(--linen-beige);
+}
+.hero h1 {
+    font-size: 3em;
+    color: var(--chefs-copper);
+}
+.hero p {
+    font-style: italic;
+    font-size: 1.3em;
+    color: var(--parisian-stone);
+}
+
+/* General Sections */
+.section {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+.section h2 {
+    border-bottom: 2px solid var(--gusteaus-red);
+    padding-bottom: 10px;
+    color: var(--gusteaus-red);
+}
+.section p {
+    color: var(--roasted-garlic);
+}
+
+/* Chef Cards */
+.chef-cards {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+.card {
+    background-color: var(--old-paris-night);
+    color: var(--linen-beige);
+    padding: 20px;
+    border-radius: 8px;
+    width: 200px;
+    text-align: center;
+    border: 2px solid var(--chefs-copper);
+}
+.card h3 {
+    color: var(--chefs-copper);
+}
+
+.card img {
+    width: 100%;
+    border-radius: 50%;
+    margin-bottom: 10px;
+    border: 2px solid var(--chefs-copper);
+}            
+
+/* Philosophy Section */
+.philosophy {
+    background-color: var(--parisian-stone);
+    padding: 40px 20px;
+    text-align: center;
+}
+.philosophy h2 {
+    color: var(--gusteaus-red);
+}
+.philosophy p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--old-paris-night);
+}
