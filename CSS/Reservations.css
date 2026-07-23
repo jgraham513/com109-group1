@@ -1,0 +1,86 @@
+:root {
+    --gusteaus-red: #C21807;
+    --chefs-copper: #B87333;
+    --parisian-stone: #D3CFC3;
+    --old-paris-night: #1A2B4C;
+    --provencal-herb: #5A8D6E;
+    --linen-beige: #F5F0E6;
+    --roasted-garlic: #8D6E63;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    width: fit-content;
+    margin: auto;
+    border: 5px solid var(--old-paris-night);
+    border-radius: 20px;
+    background-color: var(--chefs-copper);
+    padding: 10px;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 50px;
+}
+.header-container {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+h1 {
+    font-family: satisfy;
+    font-size: 36px;
+    color: var(--old-paris-night);
+}
+.header-img {
+    width: 100px;
+    height: auto;
+    margin-bottom: 10px;
+    margin-left: 10px;
+}
+.input-fields {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    margin-left: 10px;
+    margin-right: 10px;
+    width: fit-content;
+    padding: 5px;
+}
+
+.input-fields label {
+    width: 210px;
+    font-size: 20px;
+    font-family: satisfy;
+    text-align: right;
+    color: var(--old-paris-night);
+    margin-right: 10px;
+}
+.input-fields input {
+    flex: 1;
+    padding: 8px;
+    border: 2px solid var(--old-paris-night);
+    border-radius: 12px;
+    background-color: var(--linen-beige);
+    font-size: 16px;
+    width: 400px;
+    color: var(--old-paris-night);
+}
+.submit-btn {
+    width: 200px;
+    padding: 10px;
+    font-size: 18px;
+    font-family: satisfy;
+    background-color: var(--old-paris-night);
+    color: var(--linen-beige);
+    border-radius: 12px;
+    border: 2px solid var(--old-paris-night);
+}
+.submit-btn:hover {
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+    cursor: pointer;
+}
