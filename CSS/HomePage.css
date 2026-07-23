@@ -1,0 +1,353 @@
+/* --- Color Palette & Variables --- */
+:root {
+    --gusteau-red: #C21807;
+    --chef-copper: #B87333;
+    --parisian-stone: #D3CFC3;
+    --old-paris-night: #1A2B4C;
+    --provencal-herb: #5A8D6E;
+    --linen-beige: #F5F0E6;
+    --roasted-garlic: #8D6E63;
+    
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Lora', serif;
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+    line-height: 1.6;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navigation Header --- */
+#main-header {
+    background-color: var(--linen-beige);
+    border-bottom: 2px solid var(--chef-copper);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+}
+
+.logo {
+    color: var(--gusteau-red);
+    font-size: 2rem;
+    letter-spacing: 2px;
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+}
+
+.nav-links a {
+    font-size: 1.1rem;
+    color: var(--old-paris-night);
+    transition: color 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--gusteau-red);
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger span {
+    width: 25px;
+    height: 3px;
+    background-color: var(--old-paris-night);
+}
+
+/* --- Hero Section --- */
+.hero {
+    /* Using a dark Parisian street stock photo as placeholder */
+    background: url('https://images.unsplash.com/photo-1502602898657-3e907622f46d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    height: 80vh;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.hero-overlay {
+    background: rgba(26, 43, 76, 0.6); /* Dark blue overlay */
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-content {
+    color: var(--linen-beige);
+    padding: 20px;
+}
+
+.neon-sign {
+    font-size: 5rem;
+    color: #ffda75; /* Glowing neon color */
+    text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px var(--gusteau-red);
+    margin-bottom: 20px;
+    letter-spacing: 4px;
+}
+
+.hero-content h3 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    font-family: var(--font-body);
+}
+
+/* --- Buttons --- */
+.btn-primary {
+    background-color: var(--chef-copper);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: var(--gusteau-red);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--gusteau-red);
+    border: 2px solid var(--gusteau-red);
+    padding: 10px 25px;
+    font-family: var(--font-heading);
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.3s;
+}
+
+.btn-secondary:hover {
+    background-color: var(--gusteau-red);
+    color: white;
+}
+
+/* --- Legacy Section --- */
+.legacy-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 20px;
+}
+
+.legacy-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 5px;
+    box-shadow: 10px 10px 0 var(--parisian-stone);
+}
+
+.legacy-text h2 {
+    font-size: 2.5rem;
+    color: var(--gusteau-red);
+    margin-bottom: 10px;
+}
+
+.divider {
+    height: 3px;
+    width: 60px;
+    background-color: var(--chef-copper);
+    margin-bottom: 20px;
+}
+
+.divider.center {
+    margin: 0 auto 40px auto;
+}
+
+.legacy-text p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+/* --- Featured Menu --- */
+.featured-menu {
+    background-color: white;
+    padding: 80px 0;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    color: var(--old-paris-night);
+    margin-bottom: 10px;
+}
+
+.menu-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.menu-item {
+    width: 300px;
+}
+
+.menu-item img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid var(--parisian-stone);
+    margin-bottom: 15px;
+    transition: transform 0.3s;
+}
+
+.menu-item img:hover {
+    transform: scale(1.05);
+    border-color: var(--chef-copper);
+}
+
+.menu-item h4 {
+    font-size: 1.2rem;
+    color: var(--gusteau-red);
+}
+
+/* --- Private Events Banner --- */
+.private-events {
+    background-color: var(--gusteau-red);
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    background-image: linear-gradient(rgba(194, 24, 7, 0.9), rgba(194, 24, 7, 0.9)), url('https://www.transparenttextures.com/patterns/cubes.png');
+}
+
+.private-events h2 {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+}
+
+.private-events p {
+    margin-bottom: 25px;
+    font-size: 1.2rem;
+}
+
+.private-events .btn-primary {
+    background-color: var(--old-paris-night);
+    border: 1px solid var(--chef-copper);
+}
+
+.private-events .btn-primary:hover {
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+}
+
+/* --- Footer --- */
+footer {
+    background-color: var(--old-paris-night);
+    color: var(--linen-beige);
+    padding: 60px 0 20px 0;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+.footer-col h4 {
+    color: var(--chef-copper);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.center-col {
+    text-align: center;
+}
+
+.footer-motto {
+    color: white;
+    font-size: 2rem;
+    margin-bottom: 10px;
+    font-weight: 400;
+    letter-spacing: 2px;
+}
+
+.social-icons span {
+    margin: 0 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.social-icons span:hover {
+    color: var(--chef-copper);
+}
+
+.footer-bottom {
+    text-align: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 20px;
+    font-size: 0.9rem;
+    color: var(--parisian-stone);
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    .hamburger {
+        display: flex;
+    }
+    .neon-sign {
+        font-size: 3.5rem;
+    }
+    .legacy-section {
+        flex-direction: column;
+    }
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+} 
