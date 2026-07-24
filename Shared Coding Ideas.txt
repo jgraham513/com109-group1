@@ -8,3 +8,4 @@ Private Events Banner
         </div>
     </section>
 
+Have a Guest or Rigister function for the booking

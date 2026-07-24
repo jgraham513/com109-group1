@@ -1,6 +1,6 @@
 /* --- Color Palette & Variables --- */
 :root {
-    --gusteau-red: #C21807;
+    --gusteau-red: #560216;
     --chef-copper: #B87333;
     --parisian-stone: #D3CFC3;
     --old-paris-night: #1A2B4C;
@@ -283,7 +283,7 @@ ul {
 
 /* --- Footer --- */
 footer {
-    background-color: var(--old-paris-night);
+    background-color: var(--gusteau-red);
     color: var(--linen-beige);
     padding: 60px 0 20px 0;
 }
@@ -327,9 +327,25 @@ footer {
 .footer-bottom {
     text-align: center;
     border-top: 1px solid rgba(255,255,255,0.1);
-    padding-top: 20px;
     font-size: 0.9rem;
     color: var(--parisian-stone);
+}
+
+.footer-icon-wrapper {
+    position: relative;
+    display: flex;
+    justify-content: flex-end; /* Centers the item horizontally */
+    width: 100%;
+    height: 0px;             /* Prevents the wrapper from adding blank space */
+    z-index: 50;             /* Forces it to the very front */
+    overflow: visible;
+}
+
+.remy-footer-icon {
+    position: absolute;
+    top: -42px;         /* Tweak this number to move him up or down the line */
+    width: 65px;        /* Keeps his size controlled */
+    height: auto;
 }
 
 /* --- Responsive Design --- */
