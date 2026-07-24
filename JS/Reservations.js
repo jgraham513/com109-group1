@@ -15,38 +15,34 @@ maxDate.setDate(maxDate.getDate() + 42);
 date.min = today.toISOString().split("T")[0];
 date.max = maxDate.toISOString().split("T")[0];
 
-// Event listeners for validating user input
-numPeople.addEventListener("change", removeDefaultPeople);
-form.addEventListener("submit", validateForm);
-
+// Removes default option from dropdowns once user selects a value
+$("#time, #numPeople").one("change", function () {
+    $(this).find("option:first").remove();
+});
+// Validate form on submit
+$("#reservationForm").on("submit", validateForm);
 // Functions to validate user input
 function validateForm(event) {
     // Check for empty fields
-    name.value = name.value.trim();
-    email.value = email.value.trim();
-    numPeople.value = numPeople.value.trim();
-    date.value = date.value.trim();
-    time.value = time.value.trim();
-
-    let message = "Please fill out the following fields before submitting:\n";
     let count = 0;
-    const values = {"Name": name.value, "Email": email.value, "Number of People": numPeople.value, "Date": date.value, "Time": time.value};
-
+    const values = {
+        "name-req": $("#name").val().trim(),
+        "email-req": $("#email").val().trim(),
+        "numPeople-req": $("#numPeople").val().trim(),
+        "date-req": $("#date").val().trim(),
+        "time-req": $("#time").val().trim()
+    };
+    // Check each field for values display required label if empty
     for (const [key, value] of Object.entries(values)) {
-        if (value == "") {
-            message += ` - ${key}\n`;
+
+        $("#" + key).css("visibility", "hidden");
+
+        if (value === "") {
+            $("#" + key).css("visibility", "visible");
             count++;
         }
     }
     if (count > 0) {
-        alert(message);
         event.preventDefault();
-    }
-}
-
-function removeDefaultPeople(event) {
-    if (numPeople.value != "") {
-        const defaultOption = document.getElementById("default");
-        defaultOption.remove();
     }
 }

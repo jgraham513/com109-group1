@@ -13,7 +13,7 @@
 
 .reservations-body {
     background:
-        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)),
         url('../Resources/Reservation Images/restaurant-background.jpg');
     background-size: cover;
     background-position: center;
@@ -57,10 +57,23 @@
     flex-direction: column;
     align-items: center;
 }
+.form-field {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.required-label {
+    font-size: 15px;
+    font-weight: bold;
+    font-family: var(--font-body);
+    color: var(--gusteaus-red);
+    border-radius: 5px;
+    padding: 2px;
+    visibility: hidden;
+}
 .input-fields {
     display: flex;
     align-items: center;
-    margin-bottom: 22px;
     margin-left: 10px;
     margin-right: 10px;
     width: fit-content;
