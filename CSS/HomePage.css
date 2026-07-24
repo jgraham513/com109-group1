@@ -334,7 +334,7 @@ footer {
 .footer-icon-wrapper {
     position: relative;
     display: flex;
-    justify-content: flex-end; /* Centers the item horizontally */
+    justify-content: right; /* Centers the item horizontally */
     width: 100%;
     height: 0px;             /* Prevents the wrapper from adding blank space */
     z-index: 50;             /* Forces it to the very front */
