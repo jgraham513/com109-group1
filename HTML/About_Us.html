@@ -9,11 +9,8 @@
 </head>
 <body>
 
-<head>
-
     <header id="main-header">
         <div class="container nav-container">
-            <link rel="stylesheet" href="../CSS/HomePage.css">
             <h1 class="logo">GUSTEAU'S</h1>
             <nav>
                 <ul class="nav-links">
@@ -36,43 +33,99 @@
     <div class="section">
         <h2>Our Story</h2>
         <p>Founded by the legendary Auguste Gusteau, our restaurant has been the 
-        heart of Parisian fine dining. With 5 Michelin stars and a philosophy that 
-        welcomes all, Gusteau's is more than a restaurant — it is a dream.</p>
+        heart of Parisian fine dining for decades. With 5 Michelin stars and a philosophy that 
+        welcomes all, Gusteau's is more than a restaurant — it is a dream. Though we faced 
+        dark days after the loss of our beloved founder, the spirit of Gusteau lives on 
+        in every dish we serve.</p>
+    </div>
+
+
+    <!-- The Legacy -->
+    <div class="section">
+        <h2>A Legacy Reborn</h2>
+        <p>When food critic Anton Ego's scathing review cost Gusteau's its fifth Michelin star, 
+        many thought the dream was over. But from the most unexpected of places — the kitchens 
+        of Paris and the heart of a young rat named Remy — the magic of Gusteau's was reborn. 
+        Today, under the creative direction of Chef Remy and Alfredo Linguini, Gusteau's has 
+        reclaimed its place as the finest restaurant in all of Paris.</p>
     </div>
 
     <!-- Meet the Chefs -->
     <div class="section">
         <h2>Meet the Chefs</h2>
         <div class="chef-cards">
-            <div class="card">
-                <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Auguste Gusteau">
-                <h3>Auguste Gusteau</h3>
-                <p>Founder & Visionary</p>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Auguste Gusteau">
+                        <h3>Auguste Gusteau</h3>
+                        <p>Founder & Visionary</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Auguste Gusteau</h3>
+                        <p>The legendary chef behind Gusteau's. Author of the famous cookbook "Anyone Can Cook" and holder of 5 Michelin stars.</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <img src="../Resources/Colour Scheme/chefs/remy.png" alt="Remy">
-                <h3>Remy</h3>
-                <p>Head Chef</p>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="../Resources/Colour Scheme/chefs/remy.png" alt="Remy">
+                        <h3>Remy</h3>
+                        <p>Head Chef</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Remy</h3>
+                        <p>A self-taught culinary genius with an extraordinary sense of taste and smell. Remy brings creativity and passion to every dish.</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <img src="../Resources/Colour Scheme/chefs/linguini.png" alt="Alfredo Linguini">
-                <h3>Alfredo Linguini</h3>
-                <p>Chef</p>
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="../Resources/Colour Scheme/chefs/linguini.png" alt="Alfredo Linguini">
+                        <h3>Alfredo Linguini</h3>
+                        <p>Chef</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Alfredo Linguini</h3>
+                        <p>From kitchen boy to celebrated chef, Linguini's journey is one of heart, determination and a little help from a friend.</p>
+                    </div>
+                </div>
             </div>
-            <div class="card">
-                <img src="../Resources/Colour Scheme/chefs/janeane.png" alt="Janeane Garofalo">
-                <h3>Janeane Garofalo</h3>
-                <p>Chef</p>
-            </div>            
+            <div class="card" onclick="this.classList.toggle('flipped')">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <img src="../Resources/Colour Scheme/chefs/janeane.png" alt="Janeane Garofalo">
+                        <h3>Janeane Garofalo</h3>
+                        <p>Chef</p>
+                    </div>
+                    <div class="card-back">
+                        <h3>Janeane Garofalo</h3>
+                        <p>A skilled and experienced chef who keeps the kitchen running smoothly with precision and expertise.</p>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
+    <!-- A Night at Gusteau's -->
+    <div class="section">
+        <h2>A Night at Gusteau's</h2>
+        <p>Every evening at Gusteau's is a celebration of the senses. From our signature 
+        Ratatouille — the humble dish that moved even the harshest of critics — to our 
+        exquisite tasting menu inspired by the flavours of Provence, every plate tells a story. 
+        We believe that food is the great equaliser, bringing together people from all walks 
+        of life around a shared table.</p>
+    </div>    
+
     <!-- Our Philosophy -->
     <div class="philosophy">
-        <h2>Our Philosophy</h2>
-        <p>We believe that great food knows no boundaries. Whether you are a seasoned 
-        chef or a first-time cook, the kitchen is a place for everyone. 
-        As Gusteau always said — <em>"Anyone can cook!"</em></p>
+        <h2>Anyone Can Cook</h2>
+        <p>"Not everyone can become a great artist, but a great artist can come from anywhere." 
+        — Auguste Gusteau. This is the belief that drives everything we do at Gusteau's. 
+        Talent has no boundaries, and neither does great food. We welcome all to our table — 
+        whether you are a seasoned food critic or a first time visitor to Paris.</p>
     </div>
 
     <footer id="contact">

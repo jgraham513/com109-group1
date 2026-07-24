@@ -6,11 +6,10 @@
     <title>Gusteau's Restaurant</title>
     <link rel="stylesheet" href="../CSS/HomePage.css">
     <link rel="stylesheet" href="../CSS/Reservations.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&family=Satisfy&display=swap" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="../JS/Reservations.js" defer></script>
 </head>
-<body>
+<body class="reservations-body">
 
     <header id="main-header">
         <div class="container nav-container">
@@ -34,26 +33,71 @@
 
     <div class="form-container">
       <div class="header-container">
-        <h1>Make a Reservation at Gusteau's</h1>
-        <img class="header-img" src="../Resources/Rose.png" alt="Rose Image"/>
+        <h1>Reservation at Gusteau's</h1>
+        <img class="header-img" src="../Resources/Reservation Images/Rose.png" alt="Rose Image"/>
       </div>
-      <div class="input-fields">
-        <label class="input-labels">Reservers Name:</label>
-        <input class="txt-field" type="text" id="name" placeholder="Enter your name..."/>
-      </div>
-      <div class="input-fields">
-        <label class="input-labels">Reservers Email:</label>
-        <input class="txt-field" type="text" id="email" placeholder="Enter your email..."/>
-      </div>
-      <div class="input-fields">
-        <label class="input-labels">Number of People:</label>
-        <input class="txt-field" type="text" id="people" placeholder="Enter the number of people..."/>
-      </div>
-      <div class="input-fields">
-        <label class="input-labels">Reservation Date and Time:</label>
-        <input class="txt-field" type="datetime-local" id="datetime" placeholder="Enter the reservation date and time..."/>
-      </div>
-      <button class="submit-btn" type="submit">Make Reservation</button>
+      <form class="reservation-form" id="reservationForm">
+        <div class="form-field">
+          <div class="input-fields">
+            <label class="input-labels">Reservers Name:</label>
+            <input class="txt-field" type="text" id="name" placeholder="Enter your name..."/>
+          </div>
+          <label class="required-label" id="name-req">&#42; This is a required field</label>
+        </div>
+        <div class="form-field">
+          <div class="input-fields">
+            <label class="input-labels">Reservers Email:</label>
+            <input class="txt-field" type="email" id="email" placeholder="Enter your email..."/>
+          </div>
+          <label class="required-label" id="email-req">&#42; This is a required field</label>
+        </div>
+        <div class="form-field">
+          <div class="input-fields">
+            <label class="input-labels">Number of People:</label>
+            <select class="select-field" id="numPeople">
+              <option value="" id="default" selected>Select number of people...</option>
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">4 People</option>
+              <option value="5">5 People</option>
+              <option value="6">6 People</option>
+              <option value="7">7 People</option>
+              <option value="8">8 People</option>
+            </select>
+          </div>
+          <label class="required-label" id="numPeople-req">&#42; This is a required field</label>
+        </div>
+        <div class="form-field">
+          <div class="input-fields">
+            <label class="input-labels">Reservation Date:</label>
+            <input class="txt-field" type="date" id="date"/>
+          </div>
+          <label class="required-label" id="date-req">&#42; This is a required field</label>
+        </div>
+        <div class="form-field">
+          <div class="input-fields">
+            <label class="input-labels">Reservation Time:</label>
+            <select class="select-field" id="time">
+              <option value="" id="default-time" selected>Select a time...</option>
+              <option value="11:30">11:30 AM</option>
+              <option value="12:00">12:00 PM</option>
+              <option value="12:30">12:30 PM</option>
+              <option value="13:00">1:00 PM</option>
+              <option value="17:30">5:30 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+          </div>
+          <label class="required-label" id="time-req">&#42; This is a required field</label>
+        </div>
+        <button class="submit-btn" type="submit">Make Reservation</button>
+      </form>
     </div>
 
     <!-- Footer -->
