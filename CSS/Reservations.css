@@ -11,6 +11,14 @@
     --font-body: 'Lora', serif;
 }
 
+.reservations-body {
+    background:
+        linear-gradient(rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.3)),
+        url('../Resources/Reservation Images/restaurant-background.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
 .form-container {
     display: flex;
     flex-direction: column;
@@ -33,7 +41,7 @@
     justify-content: center;
     gap: 10px;
 }
-h1 {
+.h1-form {
     font-family: var(--font-heading);
     font-size: 36px;
     color: var(--old-paris-night);
@@ -44,10 +52,15 @@ h1 {
     margin-bottom: 10px;
     margin-left: 10px;
 }
+.reservation-form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
 .input-fields {
     display: flex;
     align-items: center;
-    margin-bottom: 15px;
+    margin-bottom: 22px;
     margin-left: 10px;
     margin-right: 10px;
     width: fit-content;
@@ -62,7 +75,7 @@ h1 {
     color: var(--old-paris-night);
     margin-right: 10px;
 }
-.input-fields input {
+.input-fields input, .input-fields select {
     flex: 1;
     padding: 8px;
     border: 2px solid var(--old-paris-night);
@@ -81,9 +94,17 @@ h1 {
     color: var(--linen-beige);
     border-radius: 12px;
     border: 2px solid var(--old-paris-night);
+    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
 }
 .submit-btn:hover {
     background-color: var(--linen-beige);
     color: var(--old-paris-night);
+    opacity: 0.8;
     cursor: pointer;
+    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+}
+.submit-btn:active {
+    background-color: var(--old-paris-night);
+    color: var(--linen-beige);
+    opacity: 0.6;
 }
