@@ -17,12 +17,22 @@ date.max = maxDate.toISOString().split("T")[0];
 
 // Removes default option from dropdowns once user selects a value
 $("#time, #numPeople").one("change", function () {
-    $(this).find("option:first").remove();
+    $(this).find("option:first").prop("disabled", true);
+});
+// Close success message and reset form when user clicks close button
+$("#closeBtn").on("click", function () {
+    $("#successMessage").fadeOut();
+    $("#reservationForm")[0].reset();
+    $("#time, #numPeople").each(function () {
+        $(this).find("option:first").prop("disabled", false);
+    });
 });
 // Validate form on submit
 $("#reservationForm").on("submit", validateForm);
 // Functions to validate user input
 function validateForm(event) {
+
+    event.preventDefault();
     // Check for empty fields
     let count = 0;
     const values = {
@@ -42,7 +52,7 @@ function validateForm(event) {
             count++;
         }
     }
-    if (count > 0) {
-        event.preventDefault();
+    if (count === 0) {
+        $("#successMessage").fadeIn();
     }
 }

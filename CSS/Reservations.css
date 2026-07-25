@@ -98,7 +98,7 @@
     width: 400px;
     color: var(--old-paris-night);
 }
-.submit-btn {
+.reservation-btn {
     width: 200px;
     padding: 10px;
     font-size: 18px;
@@ -109,15 +109,31 @@
     border: 2px solid var(--old-paris-night);
     transition: background-color 0.3s, color 0.3s, opacity 0.3s;
 }
-.submit-btn:hover {
+.reservation-btn:hover {
     background-color: var(--linen-beige);
     color: var(--old-paris-night);
     opacity: 0.8;
     cursor: pointer;
     transition: background-color 0.3s, color 0.3s, opacity 0.3s;
 }
-.submit-btn:active {
+.reservation-btn:active {
     background-color: var(--old-paris-night);
     color: var(--linen-beige);
     opacity: 0.6;
+}
+.success-div {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    text-align: center;
+    width: 500px;
+    z-index: 1000;
+}
+.success-info {
+    margin: 15px 0;
 }
