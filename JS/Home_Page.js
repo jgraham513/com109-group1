@@ -1,30 +1,10 @@
 document.addEventListener("DOMContentLoaded", () => {
-    
-    // Smooth Scrolling for Navigation Links
-    const navLinks = document.querySelectorAll('.nav-links a');
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', function(e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href').substring(1);
-            const targetSection = document.getElementById(targetId);
-            
-            if (targetSection) {
-                window.scrollTo({
-                    top: targetSection.offsetTop - 80, // Accounts for sticky header
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-
     // Reservation Button Interactivity
     const reserveBtn = document.getElementById('reserve-btn');
     
     if(reserveBtn) {
         reserveBtn.addEventListener('click', () => {
-            alert("Bon Appétit! Our booking system is currently bringing the kitchen to life. Please call us at +33 1 23 45 67 89 to secure your table.");
-        });
+            window.location.href = 'Reservations.html';});
     }
 
     // Hamburger Menu Mobile Toggle (Basic setup)
@@ -47,4 +27,56 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         });
     }
+});
+
+$(document).ready(function() {
+    // 1. Get the current page (e.g., "Menu.html")
+    let currentPage = window.location.pathname.split("/").pop();
+    
+    // Fallback if the user is just on the root directory
+    if (currentPage === "") {
+        currentPage = "Home.html"; 
+    }
+
+    // 2. Automatically add the "active" class to the correct link
+    $('.nav-links a').each(function() {
+        if ($(this).attr('href') === currentPage) {
+            $(this).addClass('active');
+        }
+    });
+
+    // 3. Setup the Sliding Indicator
+    const $indicator = $('.nav-indicator');
+    const $activeLink = $('.nav-links a.active');
+
+    // Function to calculate width and position, then move the indicator
+    function moveIndicator($element) {
+        if ($element.length) {
+            const width = $element.outerWidth();
+            // Get position relative to the .main-nav container
+            const leftPosition = $element.position().left; 
+
+            $indicator.css({
+                'width': width + 'px',
+                'transform': 'translateX(' + leftPosition + 'px)'
+            });
+        } else {
+            // If no active link is found, hide the indicator
+            $indicator.css('width', '0');
+        }
+    }
+
+    // Set initial position on load
+    moveIndicator($activeLink);
+
+    // 4. Dynamic Event Handling for Hover Effects
+    $('.nav-links li').mouseenter(function() {
+        // Slide to the hovered link
+        moveIndicator($(this).find('a'));
+    });
+
+    $('.main-nav').mouseleave(function() {
+        // Snap back to the active page when the mouse leaves the navigation area entirely
+        moveIndicator($activeLink);
+    });
 });

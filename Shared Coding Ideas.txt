@@ -9,3 +9,14 @@ Private Events Banner
     </section>
 
 Have a Guest or Rigister function for the booking
+
+Orrin To Do List
+ - Add icons
+ - Add sliding meeu infa
+ - Do gallery page
+ - Add possible sign in to review bookings (no backend)
+ - Fully update the Gusteau's title section
+ - Update the footer
+ - Add more meaningful information to the home page
+ - Functionality for review booking for the current session
+ 

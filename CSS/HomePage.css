@@ -7,7 +7,7 @@
     --provencal-herb: #5A8D6E;
     --linen-beige: #F5F0E6;
     --roasted-garlic: #8D6E63;
-    
+
     --font-heading: 'Cinzel', serif;
     --font-body: 'Lora', serif;
 }
@@ -26,7 +26,10 @@ body {
     line-height: 1.6;
 }
 
-h1, h2, h3, h4 {
+h1,
+h2,
+h3,
+h4 {
     font-family: var(--font-heading);
     font-weight: 700;
 }
@@ -53,7 +56,7 @@ ul {
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
 }
 
 .nav-container {
@@ -61,6 +64,8 @@ ul {
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
+    background-color: var(--linen-beige);
+    margin-bottom: 0;
 }
 
 .logo {
@@ -70,18 +75,41 @@ ul {
 }
 
 .nav-links {
+    list-style: none;
     display: flex;
-    gap: 25px;
+    /* Flexbox requirement */
+    gap: 30px;
+    margin: 0;
+    padding: 0;
 }
 
 .nav-links a {
     font-size: 1.1rem;
     color: var(--old-paris-night);
-    transition: color 0.3s;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 5px 0;
+    display: block;
+    transition: color 0.3s ease;
+    position: relative;
+    z-index: 10;
 }
 
-.nav-links a:hover {
+.nav-links a:hover,
+.nav-links a.active {
     color: var(--gusteau-red);
+}
+
+.nav-indicator {
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    height: 3px;
+    background-color: var(--gusteau-red);
+    border-radius: 3px;
+    z-index: 1;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: 0;
 }
 
 .hamburger {
@@ -99,20 +127,25 @@ ul {
 
 /* --- Hero Section --- */
 .hero {
-    /* Using a dark Parisian street stock photo as placeholder */
-    background: url('https://images.unsplash.com/photo-1502602898657-3e907622f46d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+    background-image: url('../Resources/Paris Restaurant Layout Top Banner.png');
+    background-size: cover;
+    background-attachment: fixed;
+    /* Pushes the image up by 50 pixels to hide the grey bar */
+    background-position: center -50px;
+
     height: 80vh;
     position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
     text-align: center;
+    margin-bottom: 50px;
 }
 
 .hero-overlay {
-    background: rgba(26, 43, 76, 0.6); /* Dark blue overlay */
+    background: rgba(26, 43, 76, 0.6);
+    /* Dark blue overlay */
     width: 100%;
     height: 100%;
+
+    /* This flexbox handles the centering perfectly on its own */
     display: flex;
     align-items: center;
     justify-content: center;
@@ -125,7 +158,8 @@ ul {
 
 .neon-sign {
     font-size: 5rem;
-    color: #ffda75; /* Glowing neon color */
+    color: #ffda75;
+    /* Glowing neon color */
     text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px var(--gusteau-red);
     margin-bottom: 20px;
     letter-spacing: 4px;
@@ -326,7 +360,7 @@ footer {
 
 .footer-bottom {
     text-align: center;
-    border-top: 1px solid rgba(255,255,255,0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
     font-size: 0.9rem;
     color: var(--parisian-stone);
 }
@@ -334,17 +368,22 @@ footer {
 .footer-icon-wrapper {
     position: relative;
     display: flex;
-    justify-content: right; /* Centers the item horizontally */
+    justify-content: right;
+    /* Centers the item horizontally */
     width: 100%;
-    height: 0px;             /* Prevents the wrapper from adding blank space */
-    z-index: 50;             /* Forces it to the very front */
+    height: 0px;
+    /* Prevents the wrapper from adding blank space */
+    z-index: 50;
+    /* Forces it to the very front */
     overflow: visible;
 }
 
 .remy-footer-icon {
     position: absolute;
-    top: -42px;         /* Tweak this number to move him up or down the line */
-    width: 65px;        /* Keeps his size controlled */
+    top: -42px;
+    /* Tweak this number to move him up or down the line */
+    width: 65px;
+    /* Keeps his size controlled */
     height: auto;
 }
 
@@ -353,17 +392,21 @@ footer {
     .nav-links {
         display: none;
     }
+
     .hamburger {
         display: flex;
     }
+
     .neon-sign {
         font-size: 3.5rem;
     }
+
     .legacy-section {
         flex-direction: column;
     }
+
     .footer-container {
         flex-direction: column;
         text-align: center;
     }
-} 
+}
