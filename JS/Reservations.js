@@ -36,11 +36,11 @@ function validateForm(event) {
     // Check for empty fields
     let count = 0;
     const values = {
-        "name-req": $("#name").val().trim(),
-        "email-req": $("#email").val().trim(),
-        "numPeople-req": $("#numPeople").val().trim(),
-        "date-req": $("#date").val().trim(),
-        "time-req": $("#time").val().trim()
+        "name": $("#name").val().trim(),
+        "email": $("#email").val().trim(),
+        "numPeople": $("#numPeople").val().trim(),
+        "date": $("#date").val().trim(),
+        "time": $("#time").val().trim()
     };
     // Check each field for values display required label if empty
     for (const [key, value] of Object.entries(values)) {
