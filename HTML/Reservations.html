@@ -1,146 +1,151 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gusteau's Restaurant</title>
-    <link rel="stylesheet" href="../CSS/HomePage.css">
-    <link rel="stylesheet" href="../CSS/Reservations.css">
-    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="../JS/Reservations.js" defer></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gusteau's Restaurant</title>
+  <link rel="stylesheet" href="../CSS/HomePage.css">
+  <link rel="stylesheet" href="../CSS/Reservations.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+  <script src="../JS/Reservations.js" defer></script>
 </head>
+
 <body class="reservations-body">
-    <header id="main-header">
-        <div class="container nav-container">
-            <h1 class="logo">GUSTEAU'S</h1>
+  <header id="main-header">
+    <div class="container nav-container">
+      <!-- <h1 class="logo">GUSTEAU'S</h1> -->
+      <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait"
+        style="width: 85px; height: auto; margin-left: 70px;">
 
-            <nav class="main-nav">
-                <!-- This is the line that will slide around -->
-                <div class="nav-indicator"></div>
+      <nav class="main-nav" style="margin-right: 70px;">
+        <!-- This is the line that will slide around -->
+        <div class="nav-indicator"></div>
 
-                <ul class="nav-links">
-                    <li><a href="Home.html">Home</a></li>
-                    <li><a href="Menu.html">Menu</a></li>
-                    <li><a href="About_Us.html">Our Story</a></li>
-                    <li><a href="Reservations.html">Reservations</a></li>
-                    <li><a href="Gift_Vouchers.html">Gift Vouchers</a></li>
-                    <li><a href="Gallery.html">Gallery</a></li>
-                </ul>
-            </nav>
+        <ul class="nav-links">
+          <li><a href="Home.html">Home</a></li>
+          <li><a href="Menu.html">Menu</a></li>
+          <li><a href="About_Us.html">Our Story</a></li>
+          <li><a href="Reservations.html">Reservations</a></li>
+          <li><a href="Gift_Vouchers.html">Gift Vouchers</a></li>
+          <li><a href="Gallery.html">Gallery</a></li>
+        </ul>
+      </nav>
 
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
-            </div>
-        </div>
-    </header>
-
-    <div class="form-container">
-      <div class="header-container">
-        <h1>Reservation at Gusteau's</h1>
-        <img class="header-img" src="../Resources/Reservation Images/Rose.png" alt="Rose Image"/>
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
       </div>
-      <form class="reservation-form" id="reservationForm">
-        <div class="form-field">
-          <div class="input-fields">
-            <label class="input-labels">Reservers Name:</label>
-            <input class="txt-field" type="text" id="name" placeholder="Enter your name..."/>
-          </div>
-          <label class="required-label" id="name-req">&#42; This is a required field</label>
-        </div>
-        <div class="form-field">
-          <div class="input-fields">
-            <label class="input-labels">Reservers Email:</label>
-            <input class="txt-field" type="email" id="email" placeholder="Enter your email..."/>
-          </div>
-          <label class="required-label" id="email-req">&#42; This is a required field</label>
-        </div>
-        <div class="form-field">
-          <div class="input-fields">
-            <label class="input-labels">Number of People:</label>
-            <select class="select-field" id="numPeople">
-              <option value="" id="default" selected>Select number of people...</option>
-              <option value="1">1 Person</option>
-              <option value="2">2 People</option>
-              <option value="3">3 People</option>
-              <option value="4">4 People</option>
-              <option value="5">5 People</option>
-              <option value="6">6 People</option>
-              <option value="7">7 People</option>
-              <option value="8">8 People</option>
-            </select>
-          </div>
-          <label class="required-label" id="numPeople-req">&#42; This is a required field</label>
-        </div>
-        <div class="form-field">
-          <div class="input-fields">
-            <label class="input-labels">Reservation Date:</label>
-            <input class="txt-field" type="date" id="date"/>
-          </div>
-          <label class="required-label" id="date-req">&#42; This is a required field</label>
-        </div>
-        <div class="form-field">
-          <div class="input-fields">
-            <label class="input-labels">Reservation Time:</label>
-            <select class="select-field" id="time">
-              <option value="" id="default-time" selected>Select a time...</option>
-              <option value="11:30">11:30 AM</option>
-              <option value="12:00">12:00 PM</option>
-              <option value="12:30">12:30 PM</option>
-              <option value="13:00">1:00 PM</option>
-              <option value="17:30">5:30 PM</option>
-              <option value="18:00">6:00 PM</option>
-              <option value="18:30">6:30 PM</option>
-              <option value="19:00">7:00 PM</option>
-              <option value="19:30">7:30 PM</option>
-              <option value="20:00">8:00 PM</option>
-              <option value="20:30">8:30 PM</option>
-              <option value="21:00">9:00 PM</option>
-            </select>
-          </div>
-          <label class="required-label" id="time-req">&#42; This is a required field</label>
-        </div>
-        <button class="reservation-btn" type="submit">Make Reservation</button>
-      </form>
     </div>
+  </header>
 
-    <!-- Success Message -->
-    <div class="success-div" id="successMessage">
-        <h2 class="success-info">✅ Reservation Successful!</h2>
-        <p class="success-info">Thank you for making a reservation at Gusteau's. We look forward to serving you!</p>
-        <button class="reservation-btn" id="closeBtn">Close</button>
+  <div class="form-container">
+    <div class="header-container">
+      <h1>Reservation at Gusteau's</h1>
+      <img class="header-img" src="../Resources/Reservation Images/Rose.png" alt="Rose Image" />
     </div>
-    
-    <div class="footer-icon-wrapper container">
-        <img src="../Resources/Rat Icon.png" alt="Remy Silhouette" class="remy-footer-icon">
+    <form class="reservation-form" id="reservationForm">
+      <div class="form-field">
+        <div class="input-fields">
+          <label class="input-labels">Reservers Name:</label>
+          <input class="txt-field" type="text" id="name" placeholder="Enter your name..." />
+        </div>
+        <label class="required-label" id="name-req">&#42; This is a required field</label>
+      </div>
+      <div class="form-field">
+        <div class="input-fields">
+          <label class="input-labels">Reservers Email:</label>
+          <input class="txt-field" type="email" id="email" placeholder="Enter your email..." />
+        </div>
+        <label class="required-label" id="email-req">&#42; This is a required field</label>
+      </div>
+      <div class="form-field">
+        <div class="input-fields">
+          <label class="input-labels">Number of People:</label>
+          <select class="select-field" id="numPeople">
+            <option value="" id="default" selected>Select number of people...</option>
+            <option value="1">1 Person</option>
+            <option value="2">2 People</option>
+            <option value="3">3 People</option>
+            <option value="4">4 People</option>
+            <option value="5">5 People</option>
+            <option value="6">6 People</option>
+            <option value="7">7 People</option>
+            <option value="8">8 People</option>
+          </select>
+        </div>
+        <label class="required-label" id="numPeople-req">&#42; This is a required field</label>
+      </div>
+      <div class="form-field">
+        <div class="input-fields">
+          <label class="input-labels">Reservation Date:</label>
+          <input class="txt-field" type="date" id="date" />
+        </div>
+        <label class="required-label" id="date-req">&#42; This is a required field</label>
+      </div>
+      <div class="form-field">
+        <div class="input-fields">
+          <label class="input-labels">Reservation Time:</label>
+          <select class="select-field" id="time">
+            <option value="" id="default-time" selected>Select a time...</option>
+            <option value="11:30">11:30 AM</option>
+            <option value="12:00">12:00 PM</option>
+            <option value="12:30">12:30 PM</option>
+            <option value="13:00">1:00 PM</option>
+            <option value="17:30">5:30 PM</option>
+            <option value="18:00">6:00 PM</option>
+            <option value="18:30">6:30 PM</option>
+            <option value="19:00">7:00 PM</option>
+            <option value="19:30">7:30 PM</option>
+            <option value="20:00">8:00 PM</option>
+            <option value="20:30">8:30 PM</option>
+            <option value="21:00">9:00 PM</option>
+          </select>
+        </div>
+        <label class="required-label" id="time-req">&#42; This is a required field</label>
+      </div>
+      <button class="reservation-btn" type="submit">Make Reservation</button>
+    </form>
+  </div>
+
+  <!-- Success Message -->
+  <div class="success-div" id="successMessage">
+    <h2 class="success-info">✅ Reservation Successful!</h2>
+    <p class="success-info">Thank you for making a reservation at Gusteau's. We look forward to serving you!</p>
+    <button class="reservation-btn" id="closeBtn">Close</button>
+  </div>
+
+  <div class="footer-icon-wrapper container">
+    <img src="../Resources/Rat Icon.png" alt="Remy Silhouette" class="remy-footer-icon">
+  </div>
+  <!-- Footer -->
+  <footer id="contact">
+    <div class="container footer-container">
+      <div class="footer-col">
+        <h4>CONTACT US</h4>
+        <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
+        <p>+33 1 23 45 67 89</p>
+        <p>reservations@gusteaus.fr</p>
+      </div>
+      <div class="footer-col center-col">
+        <h2 class="footer-motto">ANYONE CAN COOK</h2>
+        <div class="social-icons">
+          <span>FB</span> | <span>IG</span> | <span>TW</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>HOURS</h4>
+        <p>Lunch: 11:30 AM - 2:00 PM</p>
+        <p>Dinner: 5:30 PM - 10:30 PM</p>
+        <p>Closed Mondays</p>
+      </div>
     </div>
-    <!-- Footer -->
-    <footer id="contact">
-        <div class="container footer-container">
-            <div class="footer-col">
-                <h4>CONTACT US</h4>
-                <p>123 Avenue des Champs-Élysées<br>75008 Paris, France</p>
-                <p>+33 1 23 45 67 89</p>
-                <p>reservations@gusteaus.fr</p>
-            </div>
-            <div class="footer-col center-col">
-                <h2 class="footer-motto">ANYONE CAN COOK</h2>
-                <div class="social-icons">
-                    <span>FB</span> | <span>IG</span> | <span>TW</span>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>HOURS</h4>
-                <p>Lunch: 11:30 AM - 2:00 PM</p>
-                <p>Dinner: 5:30 PM - 10:30 PM</p>
-                <p>Closed Mondays</p>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; 2026 Gusteau's Restaurant. Design inspired by Ratatouille.</p>
-        </div>
-    </footer>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Gusteau's Restaurant. Design inspired by Ratatouille.</p>
+    </div>
+  </footer>
 
 </body>
+
 </html>
