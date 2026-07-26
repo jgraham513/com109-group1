@@ -20,3 +20,4 @@ Orrin To Do List
  - Add more meaningful information to the home page
  - Functionality for review booking for the current session
  - Update all the footers and headers
+ - List have a drink menu as well as a food menu
