@@ -54,5 +54,6 @@ function validateForm(event) {
     }
     if (count === 0) {
         $("#successMessage").fadeIn();
+        localStorage.setItem("reservationData", JSON.stringify(values));
     }
 }
