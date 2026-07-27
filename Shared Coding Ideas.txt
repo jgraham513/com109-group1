@@ -1,15 +1,3 @@
-Private Events Banner - Time Dependant
-
-    <section id="events" class="private-events">
-        <div class="container events-content">
-            <h2>PRIVATE EVENTS</h2>
-            <p>Host your next gathering in the warm, inviting atmosphere of Gusteau's.</p>
-            <button class="btn-primary">INQUIRE NOW</button>
-        </div>
-    </section>
-
-Have a Guest or Rigister function for the booking
-
 Orrin To Do List
     
  - Dark/light mode
