@@ -42,27 +42,26 @@
 
   <div class="form-container">
     <div class="header-container">
-      <h1>Reservation at Gusteau's</h1>
-      <img class="header-img" src="../Resources/Reservation Images/Rose.png" alt="Rose Image" />
+      <h1 class="header-reserve">RESERVATION AT GUSTEAU'S</h1>
     </div>
     <form class="reservation-form" id="reservationForm">
       <div class="form-field">
         <div class="input-fields">
-          <label class="input-labels">Reservers Name:</label>
+          <label class="input-labels">Reservers Name</label>
           <input class="txt-field" type="text" id="name" placeholder="Enter your name..." />
         </div>
         <label class="required-label" id="name-req">&#42; This is a required field</label>
       </div>
       <div class="form-field">
         <div class="input-fields">
-          <label class="input-labels">Reservers Email:</label>
+          <label class="input-labels">Reservers Email</label>
           <input class="txt-field" type="email" id="email" placeholder="Enter your email..." />
         </div>
         <label class="required-label" id="email-req">&#42; This is a required field</label>
       </div>
       <div class="form-field">
         <div class="input-fields">
-          <label class="input-labels">Number of People:</label>
+          <label class="input-labels">Number of People</label>
           <select class="select-field" id="numPeople">
             <option value="" id="default" selected>Select number of people...</option>
             <option value="1">1 Person</option>
@@ -79,14 +78,14 @@
       </div>
       <div class="form-field">
         <div class="input-fields">
-          <label class="input-labels">Reservation Date:</label>
+          <label class="input-labels">Reservation Date</label>
           <input class="txt-field" type="date" id="date" />
         </div>
         <label class="required-label" id="date-req">&#42; This is a required field</label>
       </div>
       <div class="form-field">
         <div class="input-fields">
-          <label class="input-labels">Reservation Time:</label>
+          <label class="input-labels">Reservation Time</label>
           <select class="select-field" id="time">
             <option value="" id="default-time" selected>Select a time...</option>
             <option value="11:30">11:30 AM</option>
@@ -111,7 +110,8 @@
 
   <!-- Success Message -->
   <div class="success-div" id="successMessage">
-    <h2 class="success-info">✅ Reservation Successful!</h2>
+    <h2 class="success-info">Reservation Successful!</h2>
+    <img class ="tick-img" src="../Resources/Reservation Images/tick.png" alt="Tick Image">
     <p class="success-info">Thank you for making a reservation at Gusteau's. We look forward to serving you!</p>
     <button class="reservation-btn" id="closeBtn">Close</button>
   </div>

@@ -27,9 +27,9 @@
     vertical-align: middle;
     width: fit-content;
     margin: auto;
-    border: 5px solid var(--old-paris-night);
+    border: 2px solid var(--gusteaus-red);
     border-radius: 20px;
-    background-color: var(--chefs-copper);
+    background-color: var(--linen-beige);
     padding: 10px;
     justify-content: center;
     margin-top: 50px;
@@ -40,14 +40,14 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
-    gap: 10px;
+    margin-bottom: 20px;
 }
-.h1-form {
+.header-reserve {
     font-family: var(--font-heading);
     font-size: 36px;
-    color: var(--old-paris-night);
+    color: var(--gusteaus-red);
 }
-.header-img {
+.tick-img {
     width: 100px;
     height: auto;
     margin-bottom: 10px;
@@ -85,41 +85,48 @@
     width: 225px;
     font-size: 20px;
     font-family: var(--font-body);
-    text-align: right;
-    color: var(--old-paris-night);
+    font-weight: bold;
+    text-align: center;
+    color: black;
     margin-right: 10px;
 }
 .input-fields input, .input-fields select {
     flex: 1;
     padding: 8px;
-    border: 2px solid var(--old-paris-night);
+    border: 1px solid var(--gusteaus-red);
     border-radius: 12px;
-    background-color: var(--linen-beige);
+    background-color: white;
     font-size: 16px;
     width: 400px;
-    color: var(--old-paris-night);
+    color: black;
+}
+input:focus, select:focus {
+    outline: none;
+    border: 2px solid var(--gusteaus-red);
+    box-shadow: 0 0 8px rgba(180, 40, 40, 0.3);
 }
 .reservation-btn {
     width: 200px;
-    padding: 10px;
-    font-size: 18px;
     font-family: var(--font-heading);
-    background-color: var(--old-paris-night);
+    background-color: var(--gusteaus-red);
     color: var(--linen-beige);
-    border-radius: 12px;
-    border: 2px solid var(--old-paris-night);
-    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+    border: 1px solid var(--gusteaus-red);
+    border-radius:10px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size:20px;
+    cursor:pointer;
 }
 .reservation-btn:hover {
-    background-color: var(--linen-beige);
-    color: var(--old-paris-night);
     opacity: 0.8;
     cursor: pointer;
+    box-shadow: 0 0 8px black;
     transition: background-color 0.3s, color 0.3s, opacity 0.3s;
 }
 .reservation-btn:active {
-    background-color: var(--old-paris-night);
-    color: var(--linen-beige);
+    background-color: var(--linen-beige);
+    color: var(--gusteaus-red);
+    border: var(--gusteaus-red);
     opacity: 0.6;
 }
 .success-div {
@@ -129,6 +136,7 @@
     left: 50%;
     transform: translate(-50%, -50%);
     background: white;
+    border: 2px solid var(--gusteaus-red);
     border-radius: 15px;
     padding: 30px;
     text-align: center;
