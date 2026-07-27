@@ -19,18 +19,20 @@ date.max = maxDate.toISOString().split("T")[0];
 $("#time, #numPeople").one("change", function () {
     $(this).find("option:first").prop("disabled", true);
 });
-// Close success message and reset form when user clicks close button
+
+// Close success message and redirects user to homepage when close button on success box is clicked
 $("#closeBtn").on("click", function () {
     $("#successMessage").fadeOut();
-    $("#reservationForm")[0].reset();
     $("#time, #numPeople").each(function () {
         $(this).find("option:first").prop("disabled", false);
     });
     window.location.href = "Home.html";
 });
+
 // Validate form on submit
 $("#reservationForm").on("submit", validateForm);
-// Functions to validate user input
+
+// Function to validate user input
 function validateForm(event) {
 
     event.preventDefault();

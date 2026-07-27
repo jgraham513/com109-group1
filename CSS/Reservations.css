@@ -1,6 +1,6 @@
 :root {
-    --gusteaus-red: #C21807;
-    --chefs-copper: #B87333;
+    --gusteau-red: #560216;
+    --chef-copper: #B87333;
     --parisian-stone: #D3CFC3;
     --old-paris-night: #1A2B4C;
     --provencal-herb: #5A8D6E;
@@ -27,7 +27,7 @@
     vertical-align: middle;
     width: fit-content;
     margin: auto;
-    border: 2px solid var(--gusteaus-red);
+    border: 2px solid var(--gusteau-red);
     border-radius: 20px;
     background-color: var(--linen-beige);
     padding: 10px;
@@ -40,12 +40,13 @@
     flex-direction: row;
     align-items: center;
     justify-content: center;
+    margin-top: 10px;
     margin-bottom: 20px;
 }
 .header-reserve {
     font-family: var(--font-heading);
     font-size: 36px;
-    color: var(--gusteaus-red);
+    color: var(--gusteau-red);
 }
 .tick-img {
     width: 100px;
@@ -64,10 +65,10 @@
     align-items: center;
 }
 .required-label {
-    font-size: 15px;
+    font-size: 16px;
     font-weight: bold;
     font-family: var(--font-body);
-    color: var(--gusteaus-red);
+    color: var(--gusteau-red);
     border-radius: 5px;
     padding: 2px;
     visibility: hidden;
@@ -93,24 +94,24 @@
 .input-fields input, .input-fields select {
     flex: 1;
     padding: 8px;
-    border: 1px solid var(--gusteaus-red);
+    border: 1px solid var(--gusteau-red);
     border-radius: 12px;
     background-color: white;
-    font-size: 16px;
+    font-size: 20px;
     width: 400px;
     color: black;
 }
 input:focus, select:focus {
     outline: none;
-    border: 2px solid var(--gusteaus-red);
+    border: 2px solid var(--gusteau-red);
     box-shadow: 0 0 8px rgba(180, 40, 40, 0.3);
 }
 .reservation-btn {
     width: 200px;
     font-family: var(--font-heading);
-    background-color: var(--gusteaus-red);
+    background-color: var(--gusteau-red);
     color: var(--linen-beige);
-    border: 1px solid var(--gusteaus-red);
+    border: 1px solid var(--gusteau-red);
     border-radius:10px;
     padding: 10px;
     margin-bottom: 10px;
@@ -125,8 +126,8 @@ input:focus, select:focus {
 }
 .reservation-btn:active {
     background-color: var(--linen-beige);
-    color: var(--gusteaus-red);
-    border: var(--gusteaus-red);
+    color: var(--gusteau-red);
+    border: var(--gusteau-red);
     opacity: 0.6;
 }
 .success-div {
@@ -136,7 +137,7 @@ input:focus, select:focus {
     left: 50%;
     transform: translate(-50%, -50%);
     background: white;
-    border: 2px solid var(--gusteaus-red);
+    border: 2px solid var(--gusteau-red);
     border-radius: 15px;
     padding: 30px;
     text-align: center;
@@ -144,5 +145,9 @@ input:focus, select:focus {
     z-index: 1000;
 }
 .success-info {
-    margin: 15px 0;
+    margin: 15px;
+    color: black;
+}
+.succes-header {
+    color: var(--gusteau-red)
 }
