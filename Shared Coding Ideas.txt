@@ -13,12 +13,6 @@ Have a Guest or Rigister function for the booking
 Orrin To Do List
     
  - Dark/light mode
- - Add sliding meeu infa
- - Add possible sign in to review bookings (no backend)
- - Fully update the Gusteau's title section
- - Add more meaningful information to the home page
- - Functionality for review booking for the current session
- - Update all the footers and headers
 
  Everyone To Do List    
   - List have a drink menu as well as a food menu
