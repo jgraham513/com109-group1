@@ -1,4 +1,4 @@
-Private Events Banner
+Private Events Banner - Time Dependant
 
     <section id="events" class="private-events">
         <div class="container events-content">
@@ -11,12 +11,11 @@ Private Events Banner
 Have a Guest or Rigister function for the booking
 
 Orrin To Do List
- - Add icons
+    
+ - Dark/light mode
  - Add sliding meeu infa
- - Add a section below the Gallery for showing the available bookings from the cookies
  - Add possible sign in to review bookings (no backend)
  - Fully update the Gusteau's title section
- - Update the footer
  - Add more meaningful information to the home page
  - Functionality for review booking for the current session
  - Update all the footers and headers

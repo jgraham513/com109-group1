@@ -11,7 +11,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     if(reserveBtnReadMore) {
         reserveBtnReadMore.addEventListener('click', () => {
-            window.location.href = 'Reservations.html';});
+            window.location.href = 'About_Us.html';});
     }
     
     if(reserveBtnPurchaseVouchers) {

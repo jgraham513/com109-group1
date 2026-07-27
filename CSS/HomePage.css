@@ -499,6 +499,31 @@ footer {
     width: 100%;
 }
 
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; /* Spaces the icons apart nicely */
+    margin-top: 15px;
+}
+
+.social-icons a {
+    color: var(--linen-beige, #ffffff); /* Default color */
+    display: inline-block;
+    transition: color 0.3s ease; /* Required for the transition grading criteria */
+}
+
+/* This targets the SVGs specifically to control their size */
+.social-icons svg {
+    width: 28px;
+    height: 28px;
+}
+
+/* The fill="currentColor" in the HTML tells the SVG to inherit this hover color! */
+.social-icons a:hover {
+    color: var(--chef-copper);
+}
+
 /* --- Mobile Responsiveness --- */
 @media (max-width: 768px) {
     .dashboard-grid {

@@ -1,0 +1,50 @@
+/* --- Color Palette & Variables --- */
+:root {
+    --gusteau-red: #560216;
+    --chef-copper: #B87333;
+    --parisian-stone: #D3CFC3;
+    --old-paris-night: #1A2B4C;
+    --provencal-herb: #5A8D6E;
+    --linen-beige: #F5F0E6;
+    --roasted-garlic: #8D6E63;
+
+    --font-heading: 'Cinzel', serif;
+    --font-body: 'Lora', serif;
+}
+
+/* --- Global Reset & Typography --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3,
+h4 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
