@@ -126,3 +126,141 @@ $(document).ready(function() {
         }
     }
 });
+
+
+$(document).ready(function() {
+    const $dashboardSection = $('#reservation-display-section');
+    const $bookingsContainer = $('#bookings-list-container');
+    const $modal = $('#booking-modal');
+
+    // 1. Loop through ALL local storage and generate pills
+    function renderDashboard() {
+        // Clear the container but keep the header
+        $bookingsContainer.html('<h3>Upcoming Reservations</h3>');
+        let foundAnyBookings = false;
+
+        // Loop through every single key currently in local storage
+        for (let i = 0; i < localStorage.length; i++) {
+            const storageKey = localStorage.key(i);
+            const rawData = localStorage.getItem(storageKey);
+
+            try {
+                let bookings = JSON.parse(rawData);
+
+                // Check if it's an array (like in your screenshot)
+                if (Array.isArray(bookings)) {
+                    let needsSave = false;
+
+                    $.each(bookings, function(index, booking) {
+                        foundAnyBookings = true;
+                        
+                        // Ensure the booking has a unique ID so we can edit it later
+                        if (!booking.id) {
+                            booking.id = "booking_" + Date.now() + "_" + Math.random().toString(36).substr(2, 9);
+                            needsSave = true;
+                        }
+
+                        // Inject the pill HTML, attaching BOTH the booking ID and the Storage Key
+                        $bookingsContainer.append(`
+                            <div class="booking-pill" style="margin-bottom: 5px;">
+                                <h5 class="booking-pill-title">${booking.name || 'Guest'} - ${booking.date || 'Upcoming'}</h5>
+                                <button class="booking-pill-btn open-modal-btn" data-id="${booking.id}" data-key="${storageKey}">View / Edit</button>
+                            </div>
+                        `);
+                    });
+
+                    // If we had to generate new IDs, save the array back to its specific key
+                    if (needsSave) {
+                        localStorage.setItem(storageKey, JSON.stringify(bookings));
+                    }
+                }
+            } catch (error) {
+                // If it fails to parse, it's just random browser data (like a plugin), so we silently skip it
+            }
+        }
+
+        // Show or hide the whole dashboard depending on if we found anything
+        if (foundAnyBookings) {
+            $dashboardSection.removeClass('hidden');
+        } else {
+            $dashboardSection.addClass('hidden');
+        }
+    }
+
+    // Call on page load
+    renderDashboard();
+
+    // 2. Open Modal (Using event delegation)
+    $(document).on('click', '.open-modal-btn', function() {
+        const bookingId = $(this).data('id');
+        const storageKey = $(this).data('key'); // Grab the key where this data lives!
+        
+        let bookings = JSON.parse(localStorage.getItem(storageKey));
+        
+        // Find the specific booking in the array
+        const booking = bookings.find(b => b.id === bookingId);
+
+        if (booking) {
+            // Fill View Mode
+            $('#modal-email').text(booking.email);
+            $('#modal-guests').text(booking.numPeople);
+            $('#modal-date').text(booking.date);
+            $('#modal-time').text(booking.time);
+
+            // Fill Edit Mode
+            $('#edit-guests').val(booking.numPeople);
+            $('#edit-date').val(booking.date);
+            $('#edit-time').val(booking.time);
+            
+            // Save BOTH the ID and the Key to the hidden inputs
+            $('#edit-booking-id').val(booking.id); 
+            $('#edit-storage-key').val(storageKey); 
+
+            // Reset view
+            $('#modal-view-mode').removeClass('hidden');
+            $('#modal-edit-mode').addClass('hidden');
+            $('#modal-title').text('Reservation Details');
+
+            $modal.removeClass('hidden');
+        }
+    });
+
+    // 3. Close Modal
+    $('.close-modal').click(function() {
+        $modal.addClass('hidden');
+    });
+
+    // 4. Switch to Edit Mode
+    $('#btn-edit-booking').click(function() {
+        $('#modal-view-mode').addClass('hidden');
+        $('#modal-edit-mode').removeClass('hidden');
+        $('#modal-title').text('Edit Reservation');
+    });
+
+    // 5. Save Changes back to the CORRECT Local Storage key
+    $('#modal-edit-mode').submit(function(e) {
+        e.preventDefault(); 
+        
+        const bookingId = $('#edit-booking-id').val();
+        const storageKey = $('#edit-storage-key').val(); // Get the key!
+        
+        let bookings = JSON.parse(localStorage.getItem(storageKey));
+        
+        // Find the index of the booking in the array
+        const index = bookings.findIndex(b => b.id === bookingId);
+        
+        if (index !== -1) {
+            // Update the specific fields
+            bookings[index].numPeople = $('#edit-guests').val();
+            bookings[index].date = $('#edit-date').val();
+            bookings[index].time = $('#edit-time').val();
+            
+            // Save the array back to the EXACT same key it came from
+            localStorage.setItem(storageKey, JSON.stringify(bookings));
+            
+            // Close modal and refresh the list
+            $modal.addClass('hidden');
+            renderDashboard(); 
+        }
+    });
+});

@@ -531,3 +531,154 @@ footer {
         gap: 20px;
     }
 }
+
+/* --- Modal Overlay & Pop-up --- */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* We reuse your .dashboard-card styles for the modal content! */
+.modal-content {
+    position: relative;
+    width: 90%;
+    max-width: 450px;
+    margin: 0 auto;
+}
+
+.close-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--gusteau-red);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover {
+    color: var(--chef-copper);
+}
+
+/* Edit Form Styling inside the Modal */
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--old-paris-night);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--parisian-stone);
+    border-radius: 4px;
+    font-family: inherit;
+}
+
+/* --- New Booking Pill Layout --- */
+.booking-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    border: 2px solid var(--chef-copper);
+    border-radius: 30px; /* Creates the wide pill shape */
+    padding: 15px 15px 15px 15px; /* Extra padding on left for the text */
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.booking-pill-title {
+    font-size: 1.0rem !important; /* Forces it to override previous h3 styles */
+    color: var(--old-paris-night) !important;
+    margin: 0 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.booking-pill-btn {
+    background-color: var(--linen-beige);
+    color: var(--old-paris-night);
+    border: 1px solid var(--chef-copper);
+    border-radius: 18px; /* Creates the softer, squarish inner button */
+    padding: 15px 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.booking-pill-btn:hover {
+    background-color: var(--gusteau-red);
+    color: white;
+    border-color: var(--gusteau-red);
+}
+
+/* --- Scrollable Bookings List --- */
+#bookings-list-container {
+    max-height: 350px; /* Adjust this number to make the box taller or shorter */
+    overflow-y: auto;  /* Adds a vertical scrollbar ONLY if the content exceeds 450px */
+    
+    /* Adds a nice smooth scrollbar for Firefox */
+    scrollbar-width: thin; 
+    scrollbar-color: var(--chef-copper) var(--linen-beige);
+}
+
+/* Custom Scrollbar for Chrome/Safari/Edge to match your theme */
+#bookings-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+#bookings-list-container::-webkit-scrollbar-track {
+    background: var(--linen-beige);
+    border-radius: 4px;
+}
+
+#bookings-list-container::-webkit-scrollbar-thumb {
+    background-color: var(--chef-copper);
+    border-radius: 4px;
+}
+
+/* PRO-TIP: Make the "Upcoming Reservations" title stick to the top when scrolling! */
+#bookings-list-container h3 {
+    position: sticky;
+    top: -40px; /* Adjust based on the padding of your dashboard-card */
+    background-color: white; /* Matches the card background so pills hide behind it */
+    padding: 10px 0;
+    z-index: 10;
+    margin-top: 0;
+}
+
+/* --- Decorative Gold Divider --- */
+.divider-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: var(--linen-beige); /* Matches the background of the adjacent sections */
+    padding: 20px 0; /* Adjust these numbers if you want more or less vertical space */
+}
+
+.gold-divider {
+    border: 0;
+    height: 2px;
+    width: 80%;
+    max-width: 1100px; /* Matches the width of your other containers */
+    
+    /* This creates a beautiful fade effect on the left and right edges */
+    background-image: linear-gradient(var(--chef-copper), var(--chef-copper));
+}

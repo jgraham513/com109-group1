@@ -1,16 +1,3 @@
-:root {
-    --gusteau-red: #560216;
-    --chef-copper: #B87333;
-    --parisian-stone: #D3CFC3;
-    --old-paris-night: #1A2B4C;
-    --provencal-herb: #5A8D6E;
-    --linen-beige: #F5F0E6;
-    --roasted-garlic: #8D6E63;
-
-    --font-heading: 'Cinzel', serif;
-    --font-body: 'Lora', serif;
-}
-
 /* Wrapper updated to stack items vertically (column) */
 .ds-gallery-wrapper {
     position: relative;
