@@ -106,6 +106,24 @@ input:focus, select:focus {
     border: 2px solid var(--gusteau-red);
     box-shadow: 0 0 8px rgba(180, 40, 40, 0.3);
 }
+.date-info-text {
+  visibility: hidden;
+  opacity: 0;
+  font-size: 12px;
+  width: 130px;
+  background-color: black;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  border-radius: 6px;
+  position: absolute;
+  z-index: 1;
+  transition: opacity 0.75s;
+}
+.date-info:hover .date-info-text {
+    visibility: visible;
+    opacity: 1;
+}
 .reservation-btn {
     width: 200px;
     font-family: var(--font-heading);
