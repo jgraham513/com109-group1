@@ -11,25 +11,16 @@
     --font-heading: 'Cinzel', serif;
     --font-body: 'Lora', serif;
 }
-
-/* --- Global Reset & Typography --- */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+.gift-voucher-body {
+    background:
+        linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)),
+        url('../Resources/Gift_Voucher_Background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
 }
 
-body {
-    font-family: var(--font-body);
-    background-color: var(--linen-beige);
-    color: var(--old-paris-night);
-    line-height: 1.6;
-}
-
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
     font-family: var(--font-heading);
     font-weight: 700;
 }
@@ -47,4 +38,126 @@ ul {
     max-width: 1200px;
     margin: 0 auto;
     padding: 0 20px;
+}
+
+
+.voucher-checkout-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%; 
+  box-sizing: border-box;
+  padding: 40px 20px;
+  font-family: var(--font-body); 
+}
+
+/* The Main Card */
+.voucher-checkout-card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 500px;
+  margin: 0 auto; /* Safety net centering */
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Typography */
+.card-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.card-header h2 {
+  color: var(--old-paris-night); /* Updated to use your theme variable */
+  font-size: 1.8rem;
+  margin: 0 0 10px 0;
+  letter-spacing: 0.5px;
+}
+
+.card-header p {
+  color: #7f8c8d;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.payment-section h3 {
+  color: var(--old-paris-night); /* Updated to use your theme variable */
+  font-size: 1.2rem;
+  margin-bottom: 15px;
+}
+
+/* Form Layout */
+.form-row {
+  display: flex;
+  gap: 15px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Inputs and Labels */
+label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--old-paris-night);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+input[type="text"],
+select,
+textarea {
+  padding: 12px 15px;
+  border: 1px solid #dcdde1;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: var(--old-paris-night);
+  background-color: #fdfdfd;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+input[type="text"]:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--chef-copper); /* Updated to use your theme variable */
+  box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.15); /* Chef copper w/ opacity */
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* Divider */
+.section-divider {
+  border: none;
+  border-top: 1px dashed #dcdde1;
+  margin: 30px 0;
+}
+
+/* Submit Button */
+.btn-submit-purchase {
+  width: 100%;
+  background-color: var(--old-paris-night); /* Updated to use your theme variable */
+  color: #ffffff;
+  border: none;
+  padding: 15px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+  font-family: inherit;
+}
+
+.btn-submit-purchase:hover {
+  background-color: var(--gusteau-red); /* Added hover effect using theme variable */
 }

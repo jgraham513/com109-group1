@@ -6,11 +6,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gusteau's Restaurant</title>
     <link rel="stylesheet" href="../CSS/HomePage.css">
-    <link rel="stylesheet" href="../CSS/Gift_Vouchers   .css">
+    <link rel="stylesheet" href="../CSS/Gift_Voucher.css">
     <link rel="icon" type="image/png" href="../Resources/Website Graphic Rebuild.png">
 </head>
 
-<body>
+<body class="gift-voucher-body">
     <header id="main-header">
         <div class="container nav-container">
             <!-- <h1 class="logo">GUSTEAU'S</h1> -->
@@ -38,17 +38,69 @@
         </div>
     </header>
 
-    <section id="gift-vouchers" class="gift-voucher-section">
-        <div class="container">
-            <h2>GIFT VOUCHERS</h2>
-            <div class="divider"></div>
-            <p>Share the joy of fine dining with those you love. Purchase a Gusteau's gift voucher today.</p>
-            <button class="btn-primary" id="purchase-voucher-btn">Purchase Vouchers</button>
-        </div>
+    <div class="voucher-checkout-wrapper">
+        <div class="voucher-checkout-card" style="align-items: center;">
+            <div class="card-header">
+                <h2>Gift an Experience</h2>
+                <p>Fill out the details below to generate your custom voucher.</p>
+            </div>
 
-    <!-- Icon Container (Place this right ABOVE the footer) -->
-    <div class="footer-icon-wrapper container">
-        <img src="../Resources/Rat Icon.png" alt="Remy Silhouette" class="remy-footer-icon">
+            <form id="voucher-checkout-form">
+                <!-- Recipient & Sender Details -->
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="recipient-name">Recipient's Name</label>
+                        <input type="text" id="recipient-name" placeholder="Who is this for?" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="sender-name">Your Name</label>
+                        <input type="text" id="sender-name" placeholder="Who is it from?" required>
+                    </div>
+                </div>
+
+                <!-- Amount Selection -->
+                <div class="form-group">
+                    <label for="voucher-value">Voucher Value</label>
+                    <select id="voucher-value" required>
+                        <option value="" disabled selected>Select an amount...</option>
+                        <option value="50">€50.00</option>
+                        <option value="100">€100.00</option>
+                        <option value="150">€150.00</option>
+                        <option value="200">€200.00</option>
+                    </select>
+                </div>
+
+                <!-- Personal Message -->
+                <div class="form-group">
+                    <label for="voucher-message">Personal Message (Optional)</label>
+                    <textarea id="voucher-message" rows="3"
+                        placeholder="Add a special note to be printed on the voucher..."></textarea>
+                </div>
+
+                <hr class="section-divider">
+
+                <!-- Payment Section -->
+                <div class="payment-section">
+                    <h3>Payment Details</h3>
+                    <div class="form-group">
+                        <label for="card-number">Card Number</label>
+                        <input type="text" id="card-number" placeholder="XXXX XXXX XXXX XXXX" required maxlength="19">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="text" id="expiry-date" placeholder="MM/YY" required maxlength="5">
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" placeholder="123" required maxlength="4">
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-submit-purchase">Complete Purchase</button>
+            </form>
+        </div>
     </div>
 
     <!-- Footer -->
@@ -105,7 +157,8 @@
     <!-- 1. Ensure jQuery is loaded first -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 
-    <script src="../JS/Home_Page.js"></script>
+    <script src="../JS/Gift_Voucher.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
 </body>
 
 </html>
