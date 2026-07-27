@@ -26,6 +26,7 @@ $("#closeBtn").on("click", function () {
     $("#time, #numPeople").each(function () {
         $(this).find("option:first").prop("disabled", false);
     });
+    window.location.href = "Home.html";
 });
 // Validate form on submit
 $("#reservationForm").on("submit", validateForm);
@@ -45,10 +46,10 @@ function validateForm(event) {
     // Check each field for values display required label if empty
     for (const [key, value] of Object.entries(values)) {
 
-        $("#" + key).css("visibility", "hidden");
+        $("#" + key + "-req").css("visibility", "hidden");
 
         if (value === "") {
-            $("#" + key).css("visibility", "visible");
+            $("#" + key + "-req").css("visibility", "visible");
             count++;
         }
     }
