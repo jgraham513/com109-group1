@@ -13,7 +13,8 @@
     <header id="main-header">
         <div class="container nav-container">
             <!-- <h1 class="logo">GUSTEAU'S</h1> -->
-            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait" style="width: 85px; height: auto; margin-left: 70px;">
+            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait"
+                style="width: 85px; height: auto; margin-left: 70px;">
 
             <nav class="main-nav" style="margin-right: 70px;">
                 <!-- This is the line that will slide around -->
@@ -38,19 +39,18 @@
 
     <!-- Hero Section -->
     <section id="home" class="hero">
-    <div class="hero-overlay">
-        <div class="hero-content">
-            <h2 class="neon-sign">GUSTEAU'S</h2>
-            <h3>WELCOME TO GUSTEAU'S. <br> DISCOVER THE TASTE OF PARIS.</h3>
-            <button class="btn-primary" id="reserve-btn">MAKE A RESERVATION</button>
+        <div class="hero-overlay">
+            <div class="hero-content">
+                <h2 class="neon-sign">GUSTEAU'S</h2>
+                <h3>WELCOME TO GUSTEAU'S. <br> DISCOVER THE TASTE OF PARIS.</h3>
+                <button class="btn-primary" id="reserve-btn">MAKE A RESERVATION</button>
+            </div>
         </div>
-    </div>
     </section>
 
     <!-- Our Legacy Section -->
     <section id="legacy" class="legacy-section container">
         <div class="legacy-image">
-            <!-- Placeholder for Chef Gusteau portrait -->
             <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Chef 
             ">
         </div>
@@ -63,42 +63,85 @@
                 memories, and the joy of sharing a meal with those you love.</p>
             <p>Our kitchen continues to honor Gusteau's philosophy, bringing bold flavors and timeless French classics
                 to your table.</p>
-            <button class="btn-secondary">READ MORE</button>
+            <button class="btn-secondary" id="read-more-btn">READ MORE</button>
         </div>
     </section>
 
-    <section id="gallery" class="gallery-section">
-            <div class="ds-gallery-wrapper">
-                
-        <div class="ds-slider-window">
-            <div class="ds-slider-track" id="ds-track">
-                <div class="ds-slide"><img src="../Resources/Gallery/Black Truffle Soufflé.png" alt="Black Truffle Soufflé"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Foie Gras Poêlé.png" alt="Blinis with Foie Gras Poêlé"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Oeufs en Meurette.png" alt="Blinis with Oeufs en Meurette"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Boeuf Bourguignon.png" alt="Boeuf Bourguignon"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Coquilles St. Jacques.png" alt="Coquilles St. Jacques"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Croquembouche.png" alt="Croquembouche"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Duck Confit.png" alt="Duck Confit"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Entremet.png" alt="Entremet"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Escargots de Bourgogne.png" alt="Escargots de Bourgogne"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/French Onion Soup.png" alt="French Onion Soup"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Lobster Bisque.png" alt="Lobster Bisque"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Mille-feuille.png" alt="Mille-feuille"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Opera Cake.png" alt="Opera Cake"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Pork Pâté en Croûte.png" alt="Pork Pâté en Croûte"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Ratatouille.png" alt="Ratatouille"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Salade de Chèvre Chaud.png" alt="Salade de Chèvre Chaud"></div>
-                <div class="ds-slide"><img src="../Resources/Gallery/Smoked Salmon and Caviar.png" alt="Smoked Salmon and Caviar"></div>
+    <!-- Displaying Booking Info Section -->
+    <section id="reservation-display-section" class="reservation-dashboard">
+        <div class="dashboard-grid">
+            <div class="dashboard-grid">
+
+                <!-- Box 1: Upcoming Reservations -->
+                <div class="dashboard-card">
+                    <h3>Upcoming Reservation</h3>
+                    <ul class="reservation-details-list">
+                        <li><strong>Email:</strong> <span id="display-email"></span></li>
+                        <li><strong>Party Size:</strong> <span id="display-guests"></span></li>
+                        <li><strong>Date:</strong> <span id="display-date"></span></li>
+                        <li><strong>Time:</strong> <span id="display-time"></span></li>
+                    </ul>
+                </div>
+
+                <!-- Box 2: Gift Vouchers -->
+                <div class="dashboard-card">
+                    <h3>Gift Vouchers</h3>
+                    <p class="voucher-text">The perfect gift for any food lover.</p>
+
+                    <div class="voucher-info">
+                        <strong>Current Balance:</strong> <span>€0.00</span>
+                    </div>
+
+                    <button class="btn-secondary voucher-btn" id="purchase-vouchers-btn">Purchase Vouchers</button>
+                </div>
             </div>
         </div>
 
-        <div class="ds-controls">
-            <button class="ds-nav-btn" id="ds-prev-btn">&#10094;</button>
-            <button class="ds-nav-btn ds-play-pause" id="ds-play-pause-btn">&#10074;&#10074;</button>
-            <button class="ds-nav-btn" id="ds-next-btn">&#10095;</button>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery-section">
+        <div class="ds-gallery-wrapper">
+
+            <div class="ds-slider-window">
+                <div class="ds-slider-track" id="ds-track">
+                    <div class="ds-slide"><img src="../Resources/Gallery/Black Truffle Soufflé.png"
+                            alt="Black Truffle Soufflé"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Foie Gras Poêlé.png"
+                            alt="Blinis with Foie Gras Poêlé"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Oeufs en Meurette.png"
+                            alt="Blinis with Oeufs en Meurette"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Boeuf Bourguignon.png" alt="Boeuf Bourguignon">
+                    </div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Coquilles St. Jacques.png"
+                            alt="Coquilles St. Jacques"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Croquembouche.png" alt="Croquembouche"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Duck Confit.png" alt="Duck Confit"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Entremet.png" alt="Entremet"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Escargots de Bourgogne.png"
+                            alt="Escargots de Bourgogne"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/French Onion Soup.png" alt="French Onion Soup">
+                    </div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Lobster Bisque.png" alt="Lobster Bisque"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Mille-feuille.png" alt="Mille-feuille"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Opera Cake.png" alt="Opera Cake"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Pork Pâté en Croûte.png"
+                            alt="Pork Pâté en Croûte"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Ratatouille.png" alt="Ratatouille"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Salade de Chèvre Chaud.png"
+                            alt="Salade de Chèvre Chaud"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Smoked Salmon and Caviar.png"
+                            alt="Smoked Salmon and Caviar"></div>
+                </div>
+            </div>
+
+            <div class="ds-controls">
+                <button class="ds-nav-btn" id="ds-prev-btn">&#10094;</button>
+                <button class="ds-nav-btn ds-play-pause" id="ds-play-pause-btn">&#10074;&#10074;</button>
+                <button class="ds-nav-btn" id="ds-next-btn">&#10095;</button>
+            </div>
         </div>
-    </div>
-    </section>  
+    </section>
 
     <!-- Icon Container (Place this right ABOVE the footer) -->
     <div class="footer-icon-wrapper container">
@@ -139,4 +182,5 @@
     <script src="../JS/Home_Page.js"></script>
     <script src="../JS/Gallery.js"></script>
 </body>
+
 </html>

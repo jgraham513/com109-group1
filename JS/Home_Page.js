@@ -1,10 +1,22 @@
 document.addEventListener("DOMContentLoaded", () => {
     // Reservation Button Interactivity
     const reserveBtn = document.getElementById('reserve-btn');
+    const reserveBtnReadMore = document.getElementById('read-more-btn');
+    const reserveBtnPurchaseVouchers = document.getElementById('purchase-vouchers-btn');
     
     if(reserveBtn) {
         reserveBtn.addEventListener('click', () => {
             window.location.href = 'Reservations.html';});
+    }
+
+    if(reserveBtnReadMore) {
+        reserveBtnReadMore.addEventListener('click', () => {
+            window.location.href = 'Reservations.html';});
+    }
+    
+    if(reserveBtnPurchaseVouchers) {
+        reserveBtnPurchaseVouchers.addEventListener('click', () => {
+            window.location.href = 'Gift_Vouchers.html';});
     }
 
     // Hamburger Menu Mobile Toggle (Basic setup)
@@ -79,4 +91,38 @@ $(document).ready(function() {
         // Snap back to the active page when the mouse leaves the navigation area entirely
         moveIndicator($activeLink);
     });
+});
+
+$(document).ready(function() {
+    // --- Local Storage Data Retrieval ---
+    const dashboardSection = document.getElementById('reservation-display-section');
+    
+    // 1. Retrieve the JSON string from local storage
+    const rawData = localStorage.getItem('reservationData');
+
+    if (rawData && dashboardSection) {
+        try {
+            // 2. Parse the JSON string back into a usable JavaScript object    
+            const parsedData = JSON.parse(rawData);
+
+            // 3. Safely inject the specific values ONLY if the HTML element exists
+            const emailSpan = document.getElementById('display-email');
+            if (emailSpan) emailSpan.textContent = parsedData.email;
+
+            const guestsSpan = document.getElementById('display-guests');
+            if (guestsSpan) guestsSpan.textContent = new String(parsedData.numPeople + " People");
+
+            const dateSpan = document.getElementById('display-date');
+            if (dateSpan) dateSpan.textContent = new Date(parsedData.date).toLocaleDateString(undefined, { day: 'numeric', weekday: 'long', year: 'numeric', month: 'long' });
+
+            // This pulls your time data in!
+            const timeSpan = document.getElementById('display-time');
+            if (timeSpan) timeSpan.textContent = parsedData.time;
+
+            // 4. Remove the 'hidden' class to reveal the populated section
+            dashboardSection.classList.remove('hidden');
+        } catch (error) {
+            console.error("Error parsing the reservation JSON:", error);
+        }
+    }
 });

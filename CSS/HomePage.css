@@ -410,3 +410,99 @@ footer {
         text-align: center;
     }
 }
+
+/* --- Reservation & Dashboard Section --- */
+.hidden {
+    display: none !important;
+}
+
+.reservation-dashboard {
+    padding: 60px 20px;
+    background-color: var(--linen-beige);
+    text-align: center;
+}
+
+.dashboard-title {
+    color: var(--gusteau-red);
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.dashboard-grid {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 200px; /* Slightly increased the gap so they have breathing room when wider */
+    max-width: 1100px; /* Increased to match your Legacy section width */
+    margin: 0 auto;
+}
+
+/* Remove the restrictive width on the individual cards */
+.dashboard-card {
+    background-color: white;
+    border: 2px solid var(--chef-copper);
+    border-radius: 8px;
+    padding: 40px 40px; /* Slightly wider padding inside the box */
+    flex: 1; /* Ensures both boxes perfectly split the 1100px space */
+    max-width: none; /* IMPORTANT: This removes the old 500px limit */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card h3 {
+    color: var(--old-paris-night);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Reservation List Overrides */
+.reservation-details-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 0 auto;
+}
+
+.reservation-details-list li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--old-paris-night);
+}
+
+.reservation-details-list strong {
+    color: var(--gusteau-red);
+}
+
+/* Gift Voucher Specific Styling */
+.voucher-text {
+    font-size: 1.05rem;
+    color: var(--old-paris-night);
+    margin-bottom: 20px;
+}
+
+.voucher-info {
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--parisian-stone);
+}
+
+.voucher-info strong {
+    color: var(--gusteau-red);
+}
+
+.voucher-btn {
+    margin-top: auto; /* Pushes the button to the very bottom of the card */
+    width: 100%;
+}
+
+/* --- Mobile Responsiveness --- */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        flex-direction: column; /* Stacks the boxes on top of each other on phones */
+        gap: 20px;
+    }
+}
