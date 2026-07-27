@@ -57,6 +57,10 @@ function validateForm(event) {
     }
     if (count === 0) {
         $("#successMessage").fadeIn();
-        localStorage.setItem("reservationData", JSON.stringify(values));
+
+        let reservations = JSON.parse(localStorage.getItem("reservationData")) || [];
+
+        reservations.push(values);
+        localStorage.setItem("reservationData", JSON.stringify(reservations));
     }
 }
