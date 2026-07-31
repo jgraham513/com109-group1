@@ -92,6 +92,18 @@
 
                     <button class="purchase-vouchers-btn" id="purchase-vouchers-btn">Purchase Vouchers</button>
                     <button class="purchase-vouchers-btn" id="view-vouchers-btn" style="margin-top: 25px;">View Purchased Vouchers</button>
+
+                    <!-- === THE VOUCHER MODAL (Hidden by Default) === -->
+                    <div id="voucher-list-modal" class="modal hidden">
+                        <div class="modal-content">
+                            <span class="close-voucher-modal">&times;</span>
+                            <h3 style="text-align: center; color: var(--old-paris-night); margin-bottom: 20px;">
+                                Purchased Vouchers</h3>
+
+                            <!-- Vouchers will be injected here by jQuery -->
+                            <div id="modal-vouchers-container"></div>
+                        </div>
+                    </div>
                 </div>
 
             </div>
@@ -140,7 +152,7 @@
         </div>
     </div>
 
-     <!-- Decorative Gold Divider -->
+    <!-- Decorative Gold Divider -->
     <div class="divider-container">
         <hr class="gold-divider">
     </div>
@@ -236,7 +248,7 @@
             <div class="footer-col">
                 <h4>HOURS</h4>
                 <p>Lunch: 11:30 AM - 2:00 PM</p>
-                <p>Dinner: 5:30 PM - 10:30 PM</p>   
+                <p>Dinner: 5:30 PM - 10:30 PM</p>
             </div>
         </div>
         <div class="footer-bottom">

@@ -273,3 +273,142 @@ $(document).ready(function () {
         }
     });
 });
+
+$(document).ready(function() {
+    // 1. Open the Modal
+    $('#view-vouchers-btn').click(function() {
+        renderModalVouchers();
+        $('#voucher-list-modal').removeClass('hidden');
+    });
+
+    // 2. Close the Modal
+    $('.close-voucher-modal').click(function() {
+        $('#voucher-list-modal').addClass('hidden');
+    });
+
+    // Close modal if user clicks outside the box
+    $(window).click(function(event) {
+        if ($(event.target).is('#voucher-list-modal')) {
+            $('#voucher-list-modal').addClass('hidden');
+        }
+    });
+
+    // 3. Render the list inside the modal
+    function renderModalVouchers() {
+        const $container = $('#modal-vouchers-container');
+        $container.empty(); // Clear existing content
+
+        // Grab vouchers from local storage
+        let storedVouchers = JSON.parse(localStorage.getItem('gusteauVouchers')) || [];
+
+        if (storedVouchers.length === 0) {
+            $container.append('<p style="text-align:center;">No vouchers purchased yet.</p>');
+            return;
+        }
+
+        // Loop through and build pills
+        $.each(storedVouchers, function(index, voucher) {
+            // Calculate an expiration date (e.g., 1 year from purchase date)
+            let purchaseDate = new Date(voucher.date);
+            purchaseDate.setFullYear(purchaseDate.getFullYear() + 1);
+            let validUntil = purchaseDate.toISOString().split('T')[0]; // Format YYYY-MM-DD
+
+            const pillHtml = `
+                <div class="voucher-pill">
+                    <span class="voucher-pill-text">${voucher.buyerName} - €${parseFloat(voucher.amount).toFixed(2)}</span>
+                    <button class="btn-view-voucher" 
+                            data-name="${voucher.buyerName}" 
+                            data-amount="${parseFloat(voucher.amount).toFixed(2)}" 
+                            data-valid="${validUntil}">View</button>
+                </div>
+            `;
+            $container.append(pillHtml);
+        });
+    }
+
+    // 4. Handle "View" Button Click (Dynamic Tab Generation)
+    $(document).on('click', '.btn-view-voucher', function() {
+        const name = $(this).data('name');
+        const amount = $(this).data('amount');
+        const valid = $(this).data('valid');
+
+        // Open a blank new tab
+        const newTab = window.open('', '_blank');
+
+        // Write the HTML and CSS directly into the new tab
+        newTab.document.write(`
+            <!DOCTYPE html>
+            <html lang="en">
+            <head>
+                <meta charset="UTF-8">
+                <title>Gift Voucher - ${name}</title>
+                <style>
+                    /* Reset and center the voucher */
+                    body {
+                        display: flex;
+                        justify-content: center;
+                        align-items: center;
+                        height: 100vh;
+                        margin: 0;
+                        background-color: #2c3e50; /* Dark background to frame it */
+                        font-family: 'Times New Roman', serif;
+                    }
+
+                    /* The Voucher Container */
+                    .voucher-wrapper {
+                        position: relative;
+                        width: 800px;
+                        height: 565px; 
+                        background-image: url('../Resources/Gift_Voucher.png');
+                        background-size: cover;
+                        background-repeat: no-repeat;
+                        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+                    }
+
+                    /* Text Overlays */
+                    .overlay-text {
+                        position: absolute;
+                        font-size: 1.1rem;
+                        color: #560216; /* Gusteau Red */
+                        font-weight: bold;
+                        text-transform: uppercase;
+                    }
+
+                    /* Positioning Coordinates (Adjusted for side-by-side alignment) */
+                    .text-name {
+                        top: 50%; /* Lifted up slightly */
+                        left: 35%;
+                    }
+
+                    .text-amount {
+                        top: 65.4%; /* Lifted up to center in the bottom pill */
+                        left: 39%; /* Pulled back to the left to sit next to "AMOUNT :" */
+                    }
+
+                    .text-date {
+                        top: 65.4%; /* Lifted up to match the amount */
+                        left: 62%; /* Pulled slightly left so it doesn't hit the curved border */
+                    }
+                    
+                    /* Print specific styles so background prints correctly */
+                    @media print {
+                        body { background-color: white; }
+                        .voucher-wrapper { box-shadow: none; }
+                        * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+                    }
+                </style>
+            </head>
+            <body>
+                <div class="voucher-wrapper">
+                    <div class="overlay-text text-name">${name}</div>
+                    <div class="overlay-text text-amount">€${amount}</div>
+                    <div class="overlay-text text-date">${valid}</div>
+                </div>
+            </body>
+            </html>
+        `);
+        
+        // Close the document stream to tell the browser it's done loading
+        newTab.document.close();
+    });
+});
