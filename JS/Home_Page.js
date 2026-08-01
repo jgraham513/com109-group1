@@ -44,17 +44,6 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 $(document).ready(function () {
-    // BUG 1 FIXED: Commented out missing function to prevent crash
-    /*
-    moveIndicator($activeLink);
-    $('.nav-links li').mouseenter(function () {
-        moveIndicator($(this).find('a'));
-    });
-    $('.main-nav').mouseleave(function () {
-        moveIndicator($activeLink);
-    });
-    */
-
     //Getting Info from LS
     const dashboardSection = document.getElementById('reservation-display-section');
     const rawData = localStorage.getItem('reservationData');
