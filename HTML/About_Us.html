@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,13 +9,13 @@
     <link rel="stylesheet" href="../CSS/About_Us.css">
     <link rel="icon" type="image/png" href="../Resources/Website Graphic Rebuild.png">
 </head>
+
 <body>
     <header id="main-header">
         <div class="container nav-container">
-            <!-- <h1 class="logo">GUSTEAU'S</h1> -->
-            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait" style="width: 85px; height: auto; margin-left: 70px;">
+            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait">
 
-            <nav class="main-nav" style="margin-right: 70px;">
+            <nav class="main-nav">
                 <!-- This is the line that will slide around -->
                 <div class="nav-indicator"></div>
 
@@ -27,6 +28,26 @@
                 </ul>
             </nav>
 
+             <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="sun-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- The Sun Lines -->
+                    <g class="rays">
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </g>
+
+                    <!--Circle for Sun/Moon-->
+                    <circle class="core" cx="12" cy="12" r="5"></circle>
+                    <circle class="moon-mask" cx="12" cy="12" r="5"></circle>
+                </svg>
+            </button>
+
             <div class="hamburger">
                 <span></span>
                 <span></span>
@@ -38,22 +59,22 @@
     <!-- Our Story -->
     <div class="section">
         <h2>Our Story</h2>
-        <p>Founded by the legendary Auguste Gusteau, our restaurant has been the 
-        heart of Parisian fine dining for decades. With 5 Michelin stars and a philosophy that 
-        welcomes all, Gusteau's is more than a restaurant — it is a dream. Though we faced 
-        dark days after the loss of our beloved founder, the spirit of Gusteau lives on 
-        in every dish we serve.</p>
+        <p>Founded by the legendary Auguste Gusteau, our restaurant has been the
+            heart of Parisian fine dining for decades. With 5 Michelin stars and a philosophy that
+            welcomes all, Gusteau's is more than a restaurant — it is a dream. Though we faced
+            dark days after the loss of our beloved founder, the spirit of Gusteau lives on
+            in every dish we serve.</p>
     </div>
 
 
     <!-- The Legacy -->
     <div class="section">
         <h2>A Legacy Reborn</h2>
-        <p>When food critic Anton Ego's scathing review cost Gusteau's its fifth Michelin star, 
-        many thought the dream was over. But from the most unexpected of places — the kitchens 
-        of Paris and the heart of a young rat named Remy — the magic of Gusteau's was reborn. 
-        Today, under the creative direction of Chef Remy and Alfredo Linguini, Gusteau's has 
-        reclaimed its place as the finest restaurant in all of Paris.</p>
+        <p>When food critic Anton Ego's scathing review cost Gusteau's its fifth Michelin star,
+            many thought the dream was over. But from the most unexpected of places — the kitchens
+            of Paris and the heart of a young rat named Remy — the magic of Gusteau's was reborn.
+            Today, under the creative direction of Chef Remy and Alfredo Linguini, Gusteau's has
+            reclaimed its place as the finest restaurant in all of Paris.</p>
     </div>
 
     <!-- Meet the Chefs -->
@@ -69,7 +90,8 @@
                     </div>
                     <div class="card-back">
                         <h3>Auguste Gusteau</h3>
-                        <p>The legendary chef behind Gusteau's. Author of the famous cookbook "Anyone Can Cook" and holder of 5 Michelin stars.</p>
+                        <p>The legendary chef behind Gusteau's. Author of the famous cookbook "Anyone Can Cook" and
+                            holder of 5 Michelin stars.</p>
                     </div>
                 </div>
             </div>
@@ -82,7 +104,8 @@
                     </div>
                     <div class="card-back">
                         <h3>Remy</h3>
-                        <p>A self-taught culinary genius with an extraordinary sense of taste and smell. Remy brings creativity and passion to every dish.</p>
+                        <p>A self-taught culinary genius with an extraordinary sense of taste and smell. Remy brings
+                            creativity and passion to every dish.</p>
                     </div>
                 </div>
             </div>
@@ -95,7 +118,8 @@
                     </div>
                     <div class="card-back">
                         <h3>Alfredo Linguini</h3>
-                        <p>From kitchen boy to celebrated chef, Linguini's journey is one of heart, determination and a little help from a friend.</p>
+                        <p>From kitchen boy to celebrated chef, Linguini's journey is one of heart, determination and a
+                            little help from a friend.</p>
                     </div>
                 </div>
             </div>
@@ -108,7 +132,8 @@
                     </div>
                     <div class="card-back">
                         <h3>Janeane Garofalo</h3>
-                        <p>A skilled and experienced chef who keeps the kitchen running smoothly with precision and expertise.</p>
+                        <p>A skilled and experienced chef who keeps the kitchen running smoothly with precision and
+                            expertise.</p>
                     </div>
                 </div>
             </div>
@@ -118,30 +143,35 @@
     <!-- A Night at Gusteau's -->
     <div class="section">
         <h2>A Night at Gusteau's</h2>
-        <p>Every evening at Gusteau's is a celebration of the senses. From our signature 
-        Ratatouille — the humble dish that moved even the harshest of critics — to our 
-        exquisite tasting menu inspired by the flavours of Provence, every plate tells a story. 
-        We believe that food is the great equaliser, bringing together people from all walks 
-        of life around a shared table.</p>
-    </div>    
+        <p>Every evening at Gusteau's is a celebration of the senses. From our signature
+            Ratatouille — the humble dish that moved even the harshest of critics — to our
+            exquisite tasting menu inspired by the flavours of Provence, every plate tells a story.
+            We believe that food is the great equaliser, bringing together people from all walks
+            of life around a shared table.</p>
+    </div>
 
     <!-- Our Philosophy -->
     <div class="philosophy">
         <h2>Anyone Can Cook</h2>
-        <p>"Not everyone can become a great artist, but a great artist can come from anywhere." 
-        — Auguste Gusteau. This is the belief that drives everything we do at Gusteau's. 
-        Talent has no boundaries, and neither does great food. We welcome all to our table — 
-        whether you are a seasoned food critic or a first time visitor to Paris.</p>
+        <p>"Not everyone can become a great artist, but a great artist can come from anywhere."
+            — Auguste Gusteau. This is the belief that drives everything we do at Gusteau's.
+            Talent has no boundaries, and neither does great food. We welcome all to our table —
+            whether you are a seasoned food critic or a first time visitor to Paris.</p>
     </div>
 
-<!-- Footer -->
+    <!-- Rat Icon -->
+    <div class="footer-icon-wrapper container">
+        <img src="../Resources/Rat Icon.png" alt="Remy Silhouette" class="remy-footer-icon">
+    </div>
+
+    <!-- Footer -->
     <footer id="contact">
         <div class="container footer-container">
             <div class="footer-col">
                 <h4>CONTACT US</h4>
-                <<p>19 Quai de la Tournelle<br>75005 Paris, France</p>
+                <p>19 Quai de la Tournelle<br>75005 Paris, France</p>
                 <p>+33 1 23 45 67 89</p>
-                <p>information@gusteaus.fr</p>s
+                <p>information@gusteaus.fr</p>
             </div>
             <div class="footer-col center-col">
                 <h2 class="footer-motto">ANYONE CAN COOK</h2>
@@ -163,7 +193,7 @@
                         </svg>
                     </a>
 
-                    <!-- X (Twitter) Icon -->
+                    <!-- X Icon -->
                     <a href="#" aria-label="X (formerly Twitter)">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                             <path fill="currentColor"
@@ -184,6 +214,7 @@
         </div>
     </footer>
 
-    <script src="script.js"></script>
-</body>    
+    <script src="../JS/Dark_Ligth_Mode.js"></script>
+</body>
+
 </html>

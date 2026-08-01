@@ -1,10 +1,9 @@
 $(document).ready(function() {
-  // 1. Initialize data from Local Storage
-  // We check for 'gusteauVouchers'. If empty, we default to an empty array [].
+  //Checking Local Storage for "gusteauVouchers"
   let storedVouchers = JSON.parse(localStorage.getItem('gusteauVouchers')) || [];
   let currentBalance = 0;
 
-  // Cache our DOM elements as jQuery objects
+  //Using J querry to store elements
   const $emptyState = $('#voucher-empty-state');
   const $formState = $('#voucher-form-state');
   const $listState = $('#voucher-list-state');
@@ -12,22 +11,22 @@ $(document).ready(function() {
   const $balanceDisplays = $('.balance-amount');
   const $purchaseForm = $('#voucher-checkout-form');
 
-  // 2. Function to Render Vouchers & Update UI
+  //Function to Render Vouchers & Update UI
   function renderVouchers() {
-    $vouchersContainer.empty(); // Clear the current list in the DOM
-    currentBalance = 0; // Reset balance to recount
+    $vouchersContainer.empty();
+    currentBalance = 0;
 
     if (storedVouchers.length === 0) {
-      // If no vouchers exist, show the empty state
+      //If no vouchers exist, empty state
       $emptyState.show();
       $listState.hide();
       $formState.hide();
     } else {
-      // If vouchers exist, loop through them and build the UI
+      //If vouchers, loop through build them
       storedVouchers.forEach(function(voucher) {
         currentBalance += voucher.amount;
         
-        // Create the pill element using jQuery
+        //Create pill for voucher
         const $pill = $('<div>', { class: 'voucher-pill' }).html(`
           <span class="voucher-pill-text">${voucher.buyerName} - €${voucher.amount.toFixed(2)}</span>
           <button class="btn-view-edit">View / Edit</button>
@@ -36,46 +35,35 @@ $(document).ready(function() {
         $vouchersContainer.append($pill);
       });
 
-      // Update the balance text across the app
-      $balanceDisplays.text(`€${currentBalance.toFixed(2)}`);
-      
-      // Update UI visibility
       $emptyState.hide();
       $formState.hide();
       $listState.show();
     }
   }
 
-  // Run the render function immediately on page load
   renderVouchers();
 
-  // 3. Navigation / Button Clicks (Using jQuery .on() and .fadeIn())
+  //Navigation/Button Clicks
   $('#btn-show-form, #btn-buy-more').on('click', function() {
     $emptyState.hide();
     $listState.hide();
-    $formState.fadeIn(300); // Adding a smooth fade-in effect via jQuery
+    $formState.fadeIn(300);
   });
 
   $('#btn-cancel').on('click', function() {
     $formState.hide();
-    renderVouchers(); // Re-evaluates what to show based on local storage
+    renderVouchers();
   });
 
-  // 4. Handle Form Submission
   $purchaseForm.on('submit', function(e) {
-    e.preventDefault(); // Prevent page reload
-
-    // Add a console log to prove the button click is working!
+    e.preventDefault();
     console.log("Form submitted!"); 
 
-    // Get values using the exact IDs from the new form
     const amountStr = $('#voucher-value').val(); 
     const amount = parseFloat(amountStr);
-    
-    // Grabbing the sender's name
     const buyerName = $('#sender-name').val(); 
 
-    // Create a new voucher object
+    //Create new voucher 
     const newVoucher = {
       buyerName: buyerName,
       amount: amount,
@@ -83,17 +71,9 @@ $(document).ready(function() {
     };
 
     console.log("Saving this voucher:", newVoucher);
-
-    // Push the new voucher into our array
     storedVouchers.push(newVoucher);
-    
-    // Save the updated array back into Local Storage
     localStorage.setItem('gusteauVouchers', JSON.stringify(storedVouchers));
-
-    // Reset the form inputs
     this.reset();
-    
-    // Re-render the UI to show the newly added voucher
     renderVouchers();
   });
 });

@@ -1,113 +1,183 @@
 :root {
-    --gusteaus-red: #C21807;
-    --chefs-copper: #B87333;
-    --parisian-stone: #D3CFC3;
-    --old-paris-night: #1A2B4C;
-    --provencal-herb: #5A8D6E;
-    --linen-beige: #F5F0E6;
-    --roasted-garlic: #8D6E63;
+  /* Core Palette */
+  --gusteaus-red: #C21807;
+  --chefs-copper: #B87333;
+  --parisian-stone: #D3CFC3;
+  --old-paris-night: #1A2B4C;
+  --provencal-herb: #5A8D6E;
+  --linen-beige: #F5F0E6;
+  --roasted-garlic: #8D6E63;
+
+  /* Light Mode Defaults */
+  color-scheme: light;
+  --page-bg: var(--linen-beige);
+  --page-text: var(--old-paris-night);
+  --card-bg: var(--old-paris-night);
+  --card-text: var(--linen-beige);
+  --card-border: var(--chefs-copper);
 }
 
-.section {
-    padding: 20px 20px;
-    max-width: 1100px;
-    margin: 0 auto;
-    text-align: center;
+[data-theme="dark"] {
+  color-scheme: dark;
+  --page-bg: #0b1324;
+  --page-text: var(--linen-beige);
+  --card-bg: var(--old-paris-night);
+  --card-text: var(--linen-beige);
+  --card-border: var(--chefs-copper);
 }
 
-
-.section h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
+body {
+  background-color: var(--page-bg);
+  color: var(--page-text);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-.section p {
-    font-size: 1.5rem;
+.section,
+.philosophy {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.philosophy {
+  padding: 60px 20px;
+}
+
+.section h2,
+.philosophy h2 {
+  margin-bottom: 20px;
+  font-size: 2rem;
+}
+
+.section p,
+.philosophy p {
+  font-size: 1.5rem;
 }
 
 .chef-cards {
-    display: flex;
-    gap: 20px;
-    justify-content: center;
-}
-.card {
-    background-color: transparent;
-    width: 200px;
-    height: 410px;
-    perspective: 1000px;
-    cursor: pointer;
-    border: none;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
 }
 
+.card {
+  width: 200px;
+  height: 410px;
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  perspective: 1000px;
+}
 
 .card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.6s;
-    transform-style: preserve-3d;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.6s ease;
+  transform-style: preserve-3d;
 }
 
 .card.flipped .card-inner {
-    transform: rotateY(180deg);
+  transform: rotateY(180deg);
 }
 
-.card-front, .card-back {
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    backface-visibility: hidden;
-    border-radius: 8px;
-    padding: 10px;
-    box-sizing: border-box;
-    border: 2px solid var(--chefs-copper);
-    background-color: var(--old-paris-night);
-    color: var(--linen-beige);
-    text-align: center;
-    font-size: 0.85rem;
-}
-
+.card-front,
 .card-back {
-    transform: rotateY(180deg);
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    align-items: center;
-    padding-top: 20px;
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: var(--card-bg);
+  color: var(--card-text);
+  border: 2px solid var(--card-border);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 0.85rem;
+  backface-visibility: hidden;
 }
 
+.card-front h3,
 .card-back h3 {
-    color: var(--chefs-copper);
-    margin-bottom: 15px;
-}
-
-.card-front h3 {
-    color: var(--chefs-copper);
+  color: var(--chefs-copper);
 }
 
 .card-front img {
-    width: 100%;
-    max-height: 200px;
-    object-fit: cover;
-    object-position: center top;
-    border-radius: 50%;
-    margin-bottom: 10px;
-    border: 2px solid var(--chefs-copper);
-}         
-
-
-.philosophy {
-    padding: 60px 20px;
-    text-align: center;
-    max-width: 1100px;
-    margin: 0 auto;
+  width: 100%;
+  max-height: 200px;
+  margin-bottom: 10px;
+  border: 2px solid var(--chefs-copper);
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
 }
 
-.philosophy h2 {
-    font-size: 2rem;
-    margin-bottom: 20px;
+.card-back {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 20px;
+  transform: rotateY(180deg);
 }
 
-.philosophy p {
-    font-size: 1.5rem;
+.card-back h3 {
+  margin-bottom: 15px;
+}
+
+#theme-toggle {
+  --size: 2rem;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 0;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+#theme-toggle .sun-moon {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  transform-origin: center center;
+  transition: transform 0.5s ease, opacity 0.5s ease, fill 0.3s ease;
+}
+
+/* Light Mode: Sun State */
+#theme-toggle .sun-moon .core {
+  fill: var(--chefs-copper);
+}
+
+#theme-toggle .sun-moon .rays {
+  stroke: var(--chefs-copper);
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: opacity 0.3s ease;
+}
+
+#theme-toggle .sun-moon .moon-mask {
+  opacity: 0;
+}
+
+/* Dark Mode: Moon State */
+[data-theme="dark"] #theme-toggle .sun-moon {
+  transform: rotate(40deg);
+}
+
+[data-theme="dark"] #theme-toggle .sun-moon .core,
+[data-theme="dark"] #theme-toggle .sun-moon .moon-mask {
+  fill: var(--linen-beige);
+}
+
+[data-theme="dark"] #theme-toggle .sun-moon .rays {
+  opacity: 0;
+}
+
+[data-theme="dark"] #theme-toggle .sun-moon .moon-mask {
+  opacity: 1;
 }

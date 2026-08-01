@@ -1,74 +1,70 @@
-/* Wrapper updated to stack items vertically (column) */
 .ds-gallery-wrapper {
-    position: relative;
-    max-width: 1000px;
-    margin: 40px auto;
-    display: flex;
-    flex-direction: column; /* Stacks the slider and the controls */
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  max-width: 1000px;
+  margin: 40px auto;
 }
 
 .ds-slider-window {
-    overflow: hidden;
-    width: 100%;
-    border-radius: 12px;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 12px;
 }
 
 .ds-slider-track {
-    display: flex;
-    transition: transform 0.4s ease-in-out;
-    gap: 15px; 
+  display: flex;
+  gap: 15px; 
+  transition: transform 0.4s ease-in-out;
 }
 
 .ds-slide {
-    flex: 0 0 calc(33.333% - 10px); 
+  /* 3 pictures at a time*/
+  flex: 0 0 calc(33.333% - 10px); 
 }
 
 .ds-slide img {
-    width: 100%;
-    height: 300px;
-    object-fit: cover;
-    border-radius: 8px;
-    display: block;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  display: block;
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
 }
 
-/* NEW: Container for the bottom buttons */
 .ds-controls {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-    margin-top: 25px; /* Creates space between photos and buttons */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 25px;
 }
 
-/* Updated buttons so they sit side-by-side beautifully */
 .ds-nav-btn {
-    background-color: var(--gusteau-red);
-    color: white;
-    border: none;
-    width: 50px;
-    height: 50px;
-    cursor: pointer;
-    font-size: 18px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 50px;
+  height: 50px;
+  border: none;
+  border-radius: 50%;
+  background-color: var(--gusteau-red);
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .ds-nav-btn:hover {
-    background-color: var(--chef-copper);
+  background-color: var(--chef-copper);
 }
 
-/* Adds a satisfying little click effect */
 .ds-nav-btn:active {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
-/* Play/Pause specific tweaks */
 .ds-play-pause {
-    font-size: 14px; 
-    letter-spacing: 3px; /* Spreads out the pause bars slightly */
+  font-size: 14px; 
+  letter-spacing: 3px; 
 }

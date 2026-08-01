@@ -1,4 +1,3 @@
-/* --- Color Palette & Variables --- */
 :root {
     --gusteau-red: #560216;
     --chef-copper: #B87333;
@@ -7,12 +6,44 @@
     --provencal-herb: #5A8D6E;
     --linen-beige: #F5F0E6;
     --roasted-garlic: #8D6E63;
+    --pure-white: #ffffff;
 
     --font-heading: 'Cinzel', serif;
     --font-body: 'Lora', serif;
+
+    /*Light Mode*/
+    --bg-body: var(--linen-beige);
+    --bg-surface: var(--pure-white);
+    --bg-header: var(--linen-beige);
+    --text-main: var(--old-paris-night);
+    --text-accent: var(--gusteau-red);
+    --text-muted: var(--roasted-garlic);
+    --border-main: var(--chef-copper);
+    --border-light: var(--parisian-stone);
+    
+    --btn-primary-bg: var(--chef-copper);
+    --btn-primary-text: var(--pure-white);
+    --btn-primary-hover: var(--gusteau-red);
+    --btn-secondary-bg: transparent;
+    --btn-secondary-text: var(--gusteau-red);
+    --btn-secondary-border: var(--gusteau-red);
+    --btn-secondary-hover: var(--gusteau-red);
 }
 
-/* --- Global Reset & Typography --- */
+[data-theme="dark"] {
+    --bg-body: #0d1627; 
+    --bg-surface: var(--old-paris-night);
+    --bg-header: #0d1627;
+    --text-main: var(--linen-beige);
+    --text-accent: #ff6b6b; 
+    --text-muted: var(--parisian-stone);
+    --border-light: #2a4175;
+    
+    --btn-secondary-text: var(--chef-copper);
+    --btn-secondary-border: var(--chef-copper);
+    --btn-secondary-hover: var(--chef-copper);
+}
+
 * {
     margin: 0;
     padding: 0;
@@ -21,15 +52,13 @@
 
 body {
     font-family: var(--font-body);
-    background-color: var(--linen-beige);
-    color: var(--old-paris-night);
+    background-color: var(--bg-body);
+    color: var(--text-main);
     line-height: 1.6;
+    transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1, h2, h3, h4 {
     font-family: var(--font-heading);
     font-weight: 700;
 }
@@ -49,14 +78,18 @@ ul {
     padding: 0 20px;
 }
 
-/* --- Navigation Header --- */
+.hidden {
+    display: none !important;
+}
+
 #main-header {
-    background-color: var(--linen-beige);
-    border-bottom: 2px solid var(--chef-copper);
+    background-color: var(--bg-header);
+    border-bottom: 2px solid var(--border-main);
     position: sticky;
     top: 0;
     z-index: 1000;
     box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: background-color 0.3s ease;
 }
 
 .nav-container {
@@ -64,20 +97,22 @@ ul {
     justify-content: space-between;
     align-items: center;
     padding: 20px 0;
-    background-color: var(--linen-beige);
     margin-bottom: 0;
 }
 
-.logo {
-    color: var(--gusteau-red);
-    font-size: 2rem;
-    letter-spacing: 2px;
+.chef-portrait {
+    width: 85px;
+    height: auto;
+    margin-left: 70px;
+}
+
+.main-nav {
+    margin-right: 70px;
 }
 
 .nav-links {
     list-style: none;
     display: flex;
-    /* Flexbox requirement */
     gap: 30px;
     margin: 0;
     padding: 0;
@@ -85,8 +120,7 @@ ul {
 
 .nav-links a {
     font-size: 1.25rem;
-    color: var(--old-paris-night);
-    text-decoration: none;
+    color: var(--text-main);
     font-weight: 600;
     padding: 5px 0;
     display: block;
@@ -97,7 +131,7 @@ ul {
 
 .nav-links a:hover,
 .nav-links a.active {
-    color: var(--gusteau-red);
+    color: var(--text-accent);
 }
 
 .nav-indicator {
@@ -105,7 +139,7 @@ ul {
     bottom: -5px;
     left: 0;
     height: 3px;
-    background-color: var(--gusteau-red);
+    background-color: var(--text-accent);
     border-radius: 3px;
     z-index: 1;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
@@ -122,17 +156,14 @@ ul {
 .hamburger span {
     width: 25px;
     height: 3px;
-    background-color: var(--old-paris-night);
+    background-color: var(--text-main);
 }
 
-/* --- Hero Section --- */
 .hero {
     background-image: url('../Resources/Paris Restaurant Layout Top Banner.png');
     background-size: cover;
     background-attachment: fixed;
-    /* Pushes the image up by 50 pixels to hide the grey bar */
     background-position: center -50px;
-
     height: 80vh;
     position: relative;
     text-align: center;
@@ -141,25 +172,21 @@ ul {
 
 .hero-overlay {
     background: rgba(26, 43, 76, 0.6);
-    /* Dark blue overlay */
     width: 100%;
     height: 100%;
-
-    /* This flexbox handles the centering perfectly on its own */
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .hero-content {
-    color: var(--linen-beige);
+    color: var(--pure-white);
     padding: 20px;
 }
 
 .neon-sign {
     font-size: 5rem;
     color: #ffda75;
-    /* Glowing neon color */
     text-shadow: 0 0 10px #ff0000, 0 0 20px #ff0000, 0 0 30px var(--gusteau-red);
     margin-bottom: 20px;
     letter-spacing: 4px;
@@ -172,10 +199,63 @@ ul {
     font-family: var(--font-body);
 }
 
-/* --- Buttons --- */
-.btn-primary {
-    background-color: var(--chef-copper);
-    color: white;
+.legacy-section {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+    padding: 80px 20px;
+}
+
+.legacy-image img {
+    width: 100%;
+    max-width: 450px;
+    border-radius: 5px;
+    box-shadow: 10px 10px 0 var(--border-light);
+}
+
+.legacy-text h2 {
+    font-size: 2.5rem;
+    color: var(--text-accent);
+    margin-bottom: 10px;
+}
+
+.legacy-text p {
+    margin-bottom: 15px;
+    font-size: 1.1rem;
+}
+
+.divider {
+    height: 3px;
+    width: 60px;
+    background-color: var(--border-main);
+    margin-bottom: 20px;
+}
+
+.divider.center {
+    margin: 0 auto 40px auto;
+}
+
+.divider-container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    background-color: transparent;
+    padding: 20px 0;
+}
+
+.gold-divider {
+    border: 0;
+    height: 2px;
+    width: 80%;
+    max-width: 1100px;
+    background-image: linear-gradient(var(--border-main), var(--border-main));
+}
+
+.btn-primary,
+.purchase-vouchers-btn,
+.legacy-btn {
+    background-color: var(--btn-primary-bg);
+    color: var(--btn-primary-text);
     border: none;
     padding: 15px 30px;
     font-family: var(--font-heading);
@@ -183,16 +263,24 @@ ul {
     letter-spacing: 1px;
     cursor: pointer;
     transition: background 0.3s;
+    border-radius: 4px;
 }
 
-.btn-primary:hover {
-    background-color: var(--gusteau-red);
+.legacy-btn {
+    margin-top: 25px;
+    width: 100%;
+}
+
+.btn-primary:hover,
+.purchase-vouchers-btn:hover,
+.legacy-btn:hover {
+    background-color: var(--btn-primary-hover);
 }
 
 .btn-secondary {
-    background-color: transparent;
-    color: var(--gusteau-red);
-    border: 2px solid var(--gusteau-red);
+    background-color: var(--btn-secondary-bg);
+    color: var(--btn-secondary-text);
+    border: 2px solid var(--btn-secondary-border);
     padding: 10px 25px;
     font-family: var(--font-heading);
     cursor: pointer;
@@ -201,136 +289,252 @@ ul {
 }
 
 .btn-secondary:hover {
-    background-color: var(--gusteau-red);
-    color: white;
+    background-color: var(--btn-secondary-hover);
+    color: var(--pure-white);
 }
 
-/* --- Legacy Section --- */
-.legacy-section {
+
+.reservation-dashboard {
+    padding: 60px 20px;
+    background-color: transparent;
+    text-align: center;
+}
+
+.dashboard-grid {
     display: flex;
-    align-items: center;
-    gap: 50px;
-    padding: 80px 20px;
+    justify-content: center;
+    align-items: stretch;
+    gap: 200px; 
+    max-width: 1100px; 
+    margin: 0 auto;
 }
 
-.purchase-vouchers-btn {
-    background-color: var(--chef-copper);
-    color: white;
-    border: none;
-    padding: 15px 30px;
-    font-family: var(--font-heading);
-    font-size: 1rem;
+.dashboard-card {
+    background-color: var(--bg-surface);
+    border: 2px solid var(--border-main);
+    border-radius: 8px;
+    padding: 40px; 
+    flex: 1; 
+    max-width: none; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+}
+
+.dashboard-card h3 {
+    color: var(--text-main);
+    margin-bottom: 25px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
     letter-spacing: 1px;
-    cursor: pointer;
-    transition: background 0.3s;
 }
 
-.legacy-image img {
-    width: 100%;
-    max-width: 450px;
-    border-radius: 5px;
-    box-shadow: 10px 10px 0 var(--parisian-stone);
+#bookings-list-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    max-height: 350px; 
+    overflow-y: auto;  
+    scrollbar-width: thin; 
+    scrollbar-color: var(--border-main) var(--bg-body);
 }
 
-.legacy-text h2 {
-    font-size: 2.5rem;
-    color: var(--gusteau-red);
-    margin-bottom: 10px;
+#bookings-list-container::-webkit-scrollbar { width: 8px; }
+#bookings-list-container::-webkit-scrollbar-track { 
+    background: var(--bg-body);
+    border-radius: 4px; 
+}
+#bookings-list-container::-webkit-scrollbar-thumb { 
+    background-color: var(--border-main); 
+    border-radius: 4px; 
 }
 
-.divider {
-    height: 3px;
-    width: 60px;
-    background-color: var(--chef-copper);
+#bookings-list-container h3 {
+    position: sticky;
+    top: -40px; 
+    background-color: var(--bg-surface);
+    padding: 10px 0;
+    z-index: 10;
+    margin-top: 0;
+}
+
+.reservation-details-list {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+    margin: 0 auto;
+}
+
+.reservation-details-list li {
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+    color: var(--text-main);
+}
+
+.reservation-details-list strong {
+    color: var(--text-accent);
+}
+
+.voucher-text {
+    font-size: 1.05rem;
+    color: var(--text-main);
     margin-bottom: 20px;
 }
 
-.divider.center {
-    margin: 0 auto 40px auto;
-}
-
-.legacy-text p {
-    margin-bottom: 15px;
+.voucher-info {
     font-size: 1.1rem;
-}
-
-/* --- Featured Menu --- */
-.featured-menu {
-    background-color: white;
-    padding: 80px 0;
-    text-align: center;
-}
-
-.section-title {
-    font-size: 2.5rem;
-    color: var(--old-paris-night);
-    margin-bottom: 10px;
-}
-
-.menu-gallery {
-    display: flex;
-    justify-content: center;
-    gap: 30px;
-    flex-wrap: wrap;
-}
-
-.menu-item {
-    width: 300px;
-}
-
-.menu-item img {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-radius: 50%;
-    border: 5px solid var(--parisian-stone);
-    margin-bottom: 15px;
-    transition: transform 0.3s;
-}
-
-.menu-item img:hover {
-    transform: scale(1.05);
-    border-color: var(--chef-copper);
-}
-
-.menu-item h4 {
-    font-size: 1.2rem;
-    color: var(--gusteau-red);
-}
-
-/* --- Private Events Banner --- */
-.private-events {
-    background-color: var(--gusteau-red);
-    color: white;
-    text-align: center;
-    padding: 60px 20px;
-    background-image: linear-gradient(rgba(194, 24, 7, 0.9), rgba(194, 24, 7, 0.9)), url('https://www.transparenttextures.com/patterns/cubes.png');
-}
-
-.private-events h2 {
-    font-size: 2.5rem;
-    margin-bottom: 15px;
-}
-
-.private-events p {
     margin-bottom: 25px;
-    font-size: 1.2rem;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border-light);
 }
 
-.private-events .btn-primary {
-    background-color: var(--old-paris-night);
-    border: 1px solid var(--chef-copper);
+.voucher-info strong {
+    color: var(--text-accent);
 }
 
-.private-events .btn-primary:hover {
+.voucher-btn, #view-vouchers-btn {
+    margin-top: auto; 
+    width: 100%;
+}
+
+.booking-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: var(--pure-white) !important;
+    border: 2px solid var(--border-main);
+    border-radius: 30px;
+    padding: 15px; 
+    width: 100%;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+}
+
+.booking-pill-title {
+    font-size: 1.0rem !important; 
+    color: var(--old-paris-night) !important;
+    margin: 0 !important;
+    text-transform: none !important;
+    letter-spacing: normal !important;
+}
+
+.booking-pill-btn {
     background-color: var(--linen-beige);
     color: var(--old-paris-night);
+    border: 1px solid var(--border-main);
+    border-radius: 18px; 
+    padding: 15px 25px;
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-/* --- Footer --- */
+.booking-pill-btn:hover {
+    background-color: var(--gusteau-red);
+    color: var(--pure-white);
+    border-color: var(--gusteau-red);
+}
+
+.voucher-pill {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 2px solid var(--border-main);
+    border-radius: 30px;
+    padding: 10px 20px;
+    margin-bottom: 10px;
+    background-color: var(--pure-white) !important; 
+}
+
+.voucher-pill-text {
+    font-weight: bold;
+    color: var(--old-paris-night) !important; 
+}
+
+.modal-overlay, .modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    position: relative;
+    background-color: var(--bg-surface);
+    padding: 30px;
+    border-radius: 8px;
+    width: 90%;
+    max-width: 500px;
+    margin: 0 auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.close-modal, .close-voucher-modal {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    font-weight: bold;
+    transition: color 0.3s ease;
+}
+
+.close-modal:hover, .close-voucher-modal:hover {
+    color: var(--text-accent);
+}
+
+.voucher-modal-title {
+    text-align: center;
+    color: var(--text-main); 
+    margin-bottom: 20px;
+}
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: var(--text-main);
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    font-family: inherit;
+    background-color: var(--bg-body);
+    color: var(--text-main);
+}
+
+.btn-view-voucher {
+    background-color: var(--old-paris-night);
+    color: var(--pure-white);
+    border: none;
+    padding: 6px 15px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-view-voucher:hover {
+    background-color: var(--border-main);
+}
+
 footer {
     background-color: var(--gusteau-red);
-    color: var(--linen-beige);
+    color: var(--pure-white);
     padding: 60px 0 20px 0;
 }
 
@@ -343,7 +547,7 @@ footer {
 }
 
 .footer-col h4 {
-    color: var(--chef-copper);
+    color: var(--border-main);
     margin-bottom: 15px;
     letter-spacing: 1px;
 }
@@ -353,21 +557,35 @@ footer {
 }
 
 .footer-motto {
-    color: white;
+    color: var(--pure-white);
     font-size: 2rem;
     margin-bottom: 10px;
     font-weight: 400;
     letter-spacing: 2px;
 }
 
-.social-icons span {
-    margin: 0 10px;
-    cursor: pointer;
-    transition: color 0.3s;
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; 
+    margin-top: 15px;
 }
 
-.social-icons span:hover {
-    color: var(--chef-copper);
+.social-icons a, .social-icons span {
+    color: var(--pure-white); 
+    display: inline-block;
+    cursor: pointer;
+    transition: color 0.3s ease; 
+}
+
+.social-icons svg {
+    width: 28px;
+    height: 28px;
+}
+
+.social-icons a:hover, .social-icons span:hover {
+    color: var(--border-main);
 }
 
 .footer-bottom {
@@ -381,392 +599,38 @@ footer {
     position: relative;
     display: flex;
     justify-content: right;
-    /* Centers the item horizontally */
     width: 100%;
     height: 0px;
-    /* Prevents the wrapper from adding blank space */
     z-index: 50;
-    /* Forces it to the very front */
     overflow: visible;
 }
 
 .remy-footer-icon {
     position: absolute;
     top: -42px;
-    /* Tweak this number to move him up or down the line */
     width: 65px;
-    /* Keeps his size controlled */
     height: auto;
 }
 
-/* --- Responsive Design --- */
 @media (max-width: 768px) {
     .nav-links {
         display: none;
     }
-
     .hamburger {
         display: flex;
     }
-
     .neon-sign {
         font-size: 3.5rem;
     }
-
     .legacy-section {
         flex-direction: column;
     }
-
+    .dashboard-grid {
+        flex-direction: column; 
+        gap: 20px;
+    }
     .footer-container {
         flex-direction: column;
         text-align: center;
     }
-}
-
-/* --- Reservation & Dashboard Section --- */
-.hidden {
-    display: none !important;
-}
-
-.reservation-dashboard {
-    padding: 60px 20px;
-    background-color: var(--linen-beige);
-    text-align: center;
-}
-
-.dashboard-title {
-    color: var(--gusteau-red);
-    font-size: 2.2rem;
-    margin-bottom: 40px;
-}
-
-.dashboard-grid {
-    display: flex;
-    justify-content: center;
-    align-items: stretch;
-    gap: 200px; /* Slightly increased the gap so they have breathing room when wider */
-    max-width: 1100px; /* Increased to match your Legacy section width */
-    margin: 0 auto;
-}
-
-/* Remove the restrictive width on the individual cards */
-.dashboard-card {
-    background-color: white;
-    border: 2px solid var(--chef-copper);
-    border-radius: 8px;
-    padding: 40px 40px; /* Slightly wider padding inside the box */
-    flex: 1; /* Ensures both boxes perfectly split the 1100px space */
-    max-width: none; /* IMPORTANT: This removes the old 500px limit */
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-    display: flex;
-    flex-direction: column;
-}
-
-.dashboard-card h3 {
-    color: var(--old-paris-night);
-    margin-bottom: 25px;
-    font-size: 1.5rem;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-/* Reservation List Overrides */
-.reservation-details-list {
-    list-style: none;
-    padding: 0;
-    text-align: left;
-    margin: 0 auto;
-}
-
-.reservation-details-list li {
-    font-size: 1.1rem;
-    margin-bottom: 15px;
-    color: var(--old-paris-night);
-}
-
-.reservation-details-list strong {
-    color: var(--gusteau-red);
-}
-
-/* Gift Voucher Specific Styling */
-.voucher-text {
-    font-size: 1.05rem;
-    color: var(--old-paris-night);
-    margin-bottom: 20px;
-}
-
-.voucher-info {
-    font-size: 1.1rem;
-    margin-bottom: 25px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid var(--parisian-stone);
-}
-
-.voucher-info strong {
-    color: var(--gusteau-red);
-}
-
-.voucher-btn {
-    margin-top: auto; /* Pushes the button to the very bottom of the card */
-    width: 100%;
-}
-
-.social-icons {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 25px; /* Spaces the icons apart nicely */
-    margin-top: 15px;
-}
-
-.social-icons a {
-    color: var(--linen-beige, #ffffff); /* Default color */
-    display: inline-block;
-    transition: color 0.3s ease; /* Required for the transition grading criteria */
-}
-
-/* This targets the SVGs specifically to control their size */
-.social-icons svg {
-    width: 28px;
-    height: 28px;
-}
-
-/* The fill="currentColor" in the HTML tells the SVG to inherit this hover color! */
-.social-icons a:hover {
-    color: var(--chef-copper);
-}
-
-/* --- Mobile Responsiveness --- */
-@media (max-width: 768px) {
-    .dashboard-grid {
-        flex-direction: column; /* Stacks the boxes on top of each other on phones */
-        gap: 20px;
-    }
-}
-
-/* --- Modal Overlay & Pop-up --- */
-.modal-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.7); /* Dark semi-transparent background */
-    z-index: 1000;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-/* We reuse your .dashboard-card styles for the modal content! */
-.modal-content {
-    position: relative;
-    width: 90%;
-    max-width: 450px;
-    margin: 0 auto;
-}
-
-.close-modal {
-    position: absolute;
-    top: 15px;
-    right: 20px;
-    font-size: 1.8rem;
-    cursor: pointer;
-    color: var(--gusteau-red);
-    font-weight: bold;
-    transition: color 0.3s ease;
-}
-
-.close-modal:hover {
-    color: var(--chef-copper);
-}
-
-/* Edit Form Styling inside the Modal */
-.form-group {
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-.form-group label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-    color: var(--old-paris-night);
-}
-
-.form-group input {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid var(--parisian-stone);
-    border-radius: 4px;
-    font-family: inherit;
-}
-
-/* --- New Booking Pill Layout --- */
-.booking-pill {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background-color: white;
-    border: 2px solid var(--chef-copper);
-    border-radius: 30px; /* Creates the wide pill shape */
-    padding: 15px 15px 15px 15px; /* Extra padding on left for the text */
-    width: 100%;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
-}
-
-.booking-pill-title {
-    font-size: 1.0rem !important; /* Forces it to override previous h3 styles */
-    color: var(--old-paris-night) !important;
-    margin: 0 !important;
-    text-transform: none !important;
-    letter-spacing: normal !important;
-}
-
-.booking-pill-btn {
-    background-color: var(--linen-beige);
-    color: var(--old-paris-night);
-    border: 1px solid var(--chef-copper);
-    border-radius: 18px; /* Creates the softer, squarish inner button */
-    padding: 15px 25px;
-    font-weight: bold;
-    font-size: 1rem;
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.booking-pill-btn:hover {
-    background-color: var(--gusteau-red);
-    color: white;
-    border-color: var(--gusteau-red);
-}
-
-/* --- Scrollable Bookings List --- */
-#bookings-list-container {
-    max-height: 350px; /* Adjust this number to make the box taller or shorter */
-    overflow-y: auto;  /* Adds a vertical scrollbar ONLY if the content exceeds 450px */
-    
-    /* Adds a nice smooth scrollbar for Firefox */
-    scrollbar-width: thin; 
-    scrollbar-color: var(--chef-copper) var(--linen-beige);
-}
-
-/* Custom Scrollbar for Chrome/Safari/Edge to match your theme */
-#bookings-list-container::-webkit-scrollbar {
-    width: 8px;
-}
-
-#bookings-list-container::-webkit-scrollbar-track {
-    background: var(--linen-beige);
-    border-radius: 4px;
-}
-
-#bookings-list-container::-webkit-scrollbar-thumb {
-    background-color: var(--chef-copper);
-    border-radius: 4px;
-}
-
-/* PRO-TIP: Make the "Upcoming Reservations" title stick to the top when scrolling! */
-#bookings-list-container h3 {
-    position: sticky;
-    top: -40px; /* Adjust based on the padding of your dashboard-card */
-    background-color: white; /* Matches the card background so pills hide behind it */
-    padding: 10px 0;
-    z-index: 10;
-    margin-top: 0;
-}
-
-/* --- Decorative Gold Divider --- */
-.divider-container {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-    background-color: var(--linen-beige); /* Matches the background of the adjacent sections */
-    padding: 20px 0; /* Adjust these numbers if you want more or less vertical space */
-}
-
-.gold-divider {
-    border: 0;
-    height: 2px;
-    width: 80%;
-    max-width: 1100px; /* Matches the width of your other containers */
-    
-    /* This creates a beautiful fade effect on the left and right edges */
-    background-image: linear-gradient(var(--chef-copper), var(--chef-copper));
-}
-
-/* Modal Background Overlay */
-.modal {
-  position: fixed;
-  z-index: 1000;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  background-color: rgba(0, 0, 0, 0.5); /* Semi-transparent black */
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Hide class for toggling */
-.hidden {
-  display: none !important;
-}
-
-/* Modal Content Box */
-.modal-content {
-  background-color: var(--linen-beige);
-  padding: 30px;
-  border-radius: 8px;
-  width: 90%;
-  max-width: 500px;
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
-}
-
-/* Close Button */
-.close-voucher-modal {
-  color: #aaa;
-  position: absolute;
-  top: 10px;
-  right: 15px;
-  font-size: 28px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.close-voucher-modal:hover {
-  color: var(--gusteau-red);
-}
-
-/* Voucher Pill inside Modal */
-.voucher-pill {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border: 2px solid var(--chef-copper);
-  border-radius: 30px;
-  padding: 10px 20px;
-  margin-bottom: 10px;
-  background-color: #fff;
-}
-
-.voucher-pill-text {
-  font-weight: bold;
-  color: var(--old-paris-night);
-}
-
-.btn-view-voucher {
-  background-color: var(--old-paris-night);
-  color: white;
-  border: none;
-  padding: 6px 15px;
-  border-radius: 20px;
-  cursor: pointer;
-  transition: 0.3s;
-}
-
-.btn-view-voucher:hover {
-  background-color: var(--chef-copper);
 }

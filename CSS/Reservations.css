@@ -6,15 +6,33 @@
     --provencal-herb: #5A8D6E;
     --linen-beige: #F5F0E6;
     --roasted-garlic: #8D6E63;
-
+    --pure-white: #ffffff;
     --font-heading: 'Cinzel', serif;
     --font-body: 'Lora', serif;
+    /* Light Mode */
+    --res-card-bg: var(--linen-beige);
+    --res-text-main: #000000;
+    --res-text-accent: var(--gusteau-red);
+    --res-border: var(--gusteau-red);
+    --res-input-bg: var(--pure-white);
+    --res-btn-bg: var(--gusteau-red);
+    --res-btn-text: var(--linen-beige);
+    --res-focus-glow: rgba(180, 40, 40, 0.3);
+}
+
+[data-theme="dark"] {
+    --res-card-bg: var(--old-paris-night);
+    --res-text-accent: var(--chef-copper);
+    --res-text-main: var(--linen-beige);
+    --res-border: var(--chef-copper);
+    --res-input-bg: #0b1324;
+    --res-btn-bg: var(--chef-copper);
+    --res-btn-text: var(--pure-white);
+    --res-focus-glow: rgba(184, 115, 51, 0.3); 
 }
 
 .reservations-body {
-    background:
-        linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)),
-        url('../Resources/Reservation Images/restaurant-background.jpg');
+    background: linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)), url('../Resources/Reservation Images/restaurant-background.jpg');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -24,17 +42,16 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    vertical-align: middle;
-    width: fit-content;
-    margin: auto;
-    border: 2px solid var(--gusteau-red);
-    border-radius: 20px;
-    background-color: var(--linen-beige);
-    padding: 10px;
     justify-content: center;
-    margin-top: 50px;
-    margin-bottom: 50px;
+    width: fit-content;
+    margin: 50px auto;
+    padding: 20px;
+    background-color: var(--res-card-bg);
+    border: 2px solid var(--res-border);
+    border-radius: 20px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
+
 .header-container {
     display: flex;
     flex-direction: column;
@@ -43,43 +60,52 @@
     margin-top: 5px;
     margin-bottom: 10px;
 }
+
 .header-text {
     font-family: var(--font-heading);
     font-size: 36px;
-    color: var(--gusteau-red);
+    color: var(--res-text-accent);
+    transition: color 0.3s ease;
 }
+
 .divider-container {
     width: 100%;
     display: flex;
     justify-content: center;
-    background-color: var(--linen-beige);
+    background-color: transparent;
     padding: 20px 0;
 }
+
 .tick-img {
     width: 100px;
     height: auto;
     margin-bottom: 10px;
     margin-left: 10px;
 }
+
 .reservation-form {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
+
 .form-field {
     display: flex;
     flex-direction: column;
     align-items: center;
 }
+
 .required-label {
     font-size: 16px;
     font-weight: bold;
     font-family: var(--font-body);
-    color: var(--gusteau-red);
+    color: var(--res-text-accent);
     border-radius: 5px;
     padding: 2px;
     visibility: hidden;
+    transition: color 0.3s ease;
 }
+
 .input-fields {
     display: flex;
     align-items: center;
@@ -95,84 +121,101 @@
     font-family: var(--font-body);
     font-weight: bold;
     text-align: center;
-    color: black;
+    color: var(--res-text-main);
     margin-right: 10px;
+    transition: color 0.3s ease;
 }
-.input-fields input, .input-fields select {
+
+.input-fields input, 
+.input-fields select {
     flex: 1;
     padding: 8px;
-    border: 1px solid var(--gusteau-red);
+    border: 1px solid var(--res-border);
     border-radius: 12px;
-    background-color: white;
+    background-color: var(--res-input-bg);
+    color: var(--res-text-main);
     font-size: 20px;
     width: 400px;
-    color: black;
+    font-family: inherit;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
-input:focus, select:focus {
+
+input:focus, 
+select:focus {
     outline: none;
-    border: 2px solid var(--gusteau-red);
-    box-shadow: 0 0 8px rgba(180, 40, 40, 0.3);
+    border: 2px solid var(--res-text-accent);
+    box-shadow: 0 0 8px var(--res-focus-glow);
 }
+
 .date-info-text {
-  visibility: hidden;
-  opacity: 0;
-  font-size: 12px;
-  width: 130px;
-  background-color: black;
-  color: white;
-  text-align: center;
-  padding: 10px;
-  border-radius: 6px;
-  position: absolute;
-  z-index: 1;
-  transition: opacity 0.75s;
+    visibility: hidden;
+    opacity: 0;
+    font-size: 12px;
+    width: 130px;
+    background-color: var(--old-paris-night);
+    color: var(--pure-white);
+    text-align: center;
+    padding: 10px;
+    border-radius: 6px;
+    position: absolute;
+    z-index: 1;
+    transition: opacity 0.75s;
 }
+
 .date-info:hover .date-info-text {
     visibility: visible;
     opacity: 1;
 }
+
 .reservation-btn {
     width: 200px;
-    font-family: var(--font-heading);
-    background-color: var(--gusteau-red);
-    color: var(--linen-beige);
-    border: 1px solid var(--gusteau-red);
-    border-radius:10px;
     padding: 10px;
     margin-bottom: 10px;
-    font-size:20px;
-    cursor:pointer;
-}
-.reservation-btn:hover {
-    opacity: 0.8;
+    font-family: var(--font-heading);
+    font-size: 20px;
+    background-color: var(--res-btn-bg);
+    color: var(--res-btn-text);
+    border: 1px solid var(--res-btn-bg);
+    border-radius: 10px;
     cursor: pointer;
-    box-shadow: 0 0 8px black;
-    transition: background-color 0.3s, color 0.3s, opacity 0.3s;
+    transition: background-color 0.3s ease, color 0.3s ease, opacity 0.3s ease, box-shadow 0.3s ease;
 }
+
+.reservation-btn:hover {
+    opacity: 0.9;
+    box-shadow: 0 0 8px rgba(0, 0, 0, 0.5);
+}
+
 .reservation-btn:active {
-    background-color: var(--linen-beige);
-    color: var(--gusteau-red);
-    border: var(--gusteau-red);
-    opacity: 0.6;
+    background-color: var(--res-card-bg);
+    color: var(--res-text-accent);
+    border-color: var(--res-text-accent);
+    opacity: 1;
 }
+
 .success-div {
     display: none;
     position: fixed;
     top: 50%;
     left: 50%;
     transform: translate(-50%, -50%);
-    background: white;
-    border: 2px solid var(--gusteau-red);
+    background-color: var(--res-card-bg);
+    border: 2px solid var(--res-border);
     border-radius: 15px;
     padding: 30px;
     text-align: center;
     width: 500px;
     z-index: 1000;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
 }
+
 .success-info {
     margin: 15px;
-    color: black;
+    color: var(--res-text-main);
+    transition: color 0.3s ease;
 }
+
 .succes-header {
-    color: var(--gusteau-red)
+    color: var(--res-text-accent);
+    transition: color 0.3s ease;
 }

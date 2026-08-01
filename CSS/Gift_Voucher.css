@@ -1,23 +1,31 @@
-/* --- Color Palette & Variables --- */
 :root {
     --gusteau-red: #560216;
     --chef-copper: #B87333;
     --parisian-stone: #D3CFC3;
     --old-paris-night: #1A2B4C;
-    --provencal-herb: #5A8D6E;
     --linen-beige: #F5F0E6;
-    --roasted-garlic: #8D6E63;
 
     --font-heading: 'Cinzel', serif;
     --font-body: 'Lora', serif;
+
+    /*Light Mode*/
+    --voucher-card-bg: #ffffff;
+    --voucher-input-bg: #fdfdfd;
+    --voucher-border: #dcdde1;
+    --voucher-text: var(--old-paris-night);
+    --voucher-text-muted: #7f8c8d;
+    --voucher-btn-bg: var(--old-paris-night);
+    --voucher-btn-text: #ffffff;
 }
-.gift-voucher-body {
-    background:
-        linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)),
-        url('../Resources/Gift_Voucher_Background.png');
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
+
+[data-theme="dark"] {
+    --voucher-card-bg: var(--old-paris-night);
+    --voucher-input-bg: #0b1324;
+    --voucher-border: #2a4175;
+    --voucher-text: var(--linen-beige);
+    --voucher-text-muted: var(--parisian-stone);
+    --voucher-btn-bg: var(--chef-copper);
+    --voucher-btn-text: #ffffff;
 }
 
 h1, h2, h3, h4 {
@@ -40,124 +48,130 @@ ul {
     padding: 0 20px;
 }
 
+.gift-voucher-body {
+    background: linear-gradient(rgba(26, 43, 76, 0.6), rgba(26, 43, 76, 0.6)), url('../Resources/Gift_Voucher_Background.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
 
 .voucher-checkout-wrapper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  width: 100%; 
-  box-sizing: border-box;
-  padding: 40px 20px;
-  font-family: var(--font-body); 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%; 
+    box-sizing: border-box;
+    padding: 40px 20px;
+    font-family: var(--font-body); 
 }
 
-/* The Main Card */
 .voucher-checkout-card {
-  background: #ffffff;
-  width: 100%;
-  max-width: 500px;
-  margin: 0 auto; /* Safety net centering */
-  padding: 40px;
-  border-radius: 12px;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    background-color: var(--voucher-card-bg);
+    width: 100%;
+    max-width: 500px;
+    margin: 0 auto;
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    transition: background-color 0.3s ease;
 }
 
-/* Typography */
 .card-header {
-  text-align: center;
-  margin-bottom: 30px;
+    text-align: center;
+    margin-bottom: 30px;
 }
 
 .card-header h2 {
-  color: var(--old-paris-night); /* Updated to use your theme variable */
-  font-size: 1.8rem;
-  margin: 0 0 10px 0;
-  letter-spacing: 0.5px;
+    color: var(--voucher-text);
+    font-size: 1.8rem;
+    margin: 0 0 10px 0;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
 }
 
 .card-header p {
-  color: #7f8c8d;
-  font-size: 0.95rem;
-  margin: 0;
+    color: var(--voucher-text-muted);
+    font-size: 0.95rem;
+    margin: 0;
+    transition: color 0.3s ease;
 }
 
 .payment-section h3 {
-  color: var(--old-paris-night); /* Updated to use your theme variable */
-  font-size: 1.2rem;
-  margin-bottom: 15px;
+    color: var(--voucher-text);
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    transition: color 0.3s ease;
 }
 
-/* Form Layout */
+.section-divider {
+    border: none;
+    border-top: 1px dashed var(--voucher-border);
+    margin: 30px 0;
+    transition: border-color 0.3s ease;
+}
+
 .form-row {
-  display: flex;
-  gap: 15px;
+    display: flex;
+    gap: 15px;
 }
 
 .form-group {
-  margin-bottom: 20px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    margin-bottom: 20px;
 }
 
-/* Inputs and Labels */
 label {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--old-paris-night);
-  margin-bottom: 8px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--voucher-text);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.3s ease;
 }
 
 input[type="text"],
 select,
 textarea {
-  padding: 12px 15px;
-  border: 1px solid #dcdde1;
-  border-radius: 6px;
-  font-size: 1rem;
-  color: var(--old-paris-night);
-  background-color: #fdfdfd;
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  font-family: inherit;
+    padding: 12px 15px;
+    background-color: var(--voucher-input-bg);
+    color: var(--voucher-text);
+    border: 1px solid var(--voucher-border);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease, color 0.3s ease;
 }
 
 input[type="text"]:focus,
 select:focus,
 textarea:focus {
-  outline: none;
-  border-color: var(--chef-copper); /* Updated to use your theme variable */
-  box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.15); /* Chef copper w/ opacity */
+    outline: none;
+    border-color: var(--chef-copper); 
+    box-shadow: 0 0 0 3px rgba(184, 115, 51, 0.15); 
 }
 
 textarea {
-  resize: vertical;
+    resize: vertical;
 }
 
-/* Divider */
-.section-divider {
-  border: none;
-  border-top: 1px dashed #dcdde1;
-  margin: 30px 0;
-}
-
-/* Submit Button */
 .btn-submit-purchase {
-  width: 100%;
-  background-color: var(--old-paris-night); /* Updated to use your theme variable */
-  color: #ffffff;
-  border: none;
-  padding: 15px;
-  font-size: 1.1rem;
-  font-weight: bold;
-  border-radius: 6px;
-  cursor: pointer;
-  margin-top: 10px;
-  transition: background-color 0.3s ease;
-  font-family: inherit;
+    width: 100%;
+    padding: 15px;
+    margin-top: 10px;
+    background-color: var(--voucher-btn-bg);
+    color: var(--voucher-btn-text);
+    border: none;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    font-family: inherit;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
 }
 
 .btn-submit-purchase:hover {
-  background-color: var(--gusteau-red); /* Added hover effect using theme variable */
+    background-color: var(--gusteau-red); 
 }

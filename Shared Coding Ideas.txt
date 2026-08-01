@@ -1,6 +1,1 @@
-Orrin To Do List
-    
- - Dark/light mode
-
- Everyone To Do List    
-  - List have a drink menu as well as a food menu
+Only thing left is for the menu section to be completed

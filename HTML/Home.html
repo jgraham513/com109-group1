@@ -7,18 +7,17 @@
     <title>Gusteau's Restaurant</title>
     <link rel="stylesheet" href="../CSS/HomePage.css">
     <link rel="stylesheet" href="../CSS/Gallery.css">
+    <link rel="stylesheet" href="../CSS/About_Us.css">
     <link rel="icon" type="image/png" href="../Resources/Website Graphic Rebuild.png">
 </head>
 
 <body>
     <header id="main-header">
         <div class="container nav-container">
-            <!-- <h1 class="logo">GUSTEAU'S</h1> -->
-            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait"
-                style="width: 85px; height: auto; margin-left: 70px;">
+            <img src="../Resources/Website Graphic Rebuild.png" alt="Gusteau Website Graphic" class="chef-portrait">
 
-            <nav class="main-nav" style="margin-right: 70px;">
-                <!-- This is the line that will slide around -->
+            <nav class="main-nav">
+                <!-- Navigation Bar -->
                 <div class="nav-indicator"></div>
 
                 <ul class="nav-links">
@@ -29,6 +28,26 @@
                     <li><a href="Gift_Vouchers.html">Gift Vouchers</a></li>
                 </ul>
             </nav>
+
+             <button id="theme-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">
+                <svg class="sun-moon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <!-- The Sun Lines -->
+                    <g class="rays">
+                        <line x1="12" y1="1" x2="12" y2="3"></line>
+                        <line x1="12" y1="21" x2="12" y2="23"></line>
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                        <line x1="1" y1="12" x2="3" y2="12"></line>
+                        <line x1="21" y1="12" x2="23" y2="12"></line>
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                    </g>
+
+                    <!--Circle for Sun/Moon-->
+                    <circle class="core" cx="12" cy="12" r="5"></circle>
+                    <circle class="moon-mask" cx="12" cy="12" r="5"></circle>
+                </svg>
+            </button>
 
             <div class="hamburger">
                 <span></span>
@@ -49,11 +68,10 @@
         </div>
     </section>
 
-    <!-- Our Legacy Section -->
+    <!-- Legacy Section -->
     <section id="legacy" class="legacy-section container">
         <div class="legacy-image">
-            <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Chef 
-            ">
+            <img src="../Resources/Colour Scheme/chefs/gusteau.png" alt="Chef Gusteau">
         </div>
         <div class="legacy-text">
             <h2>OUR LEGACY</h2>
@@ -68,20 +86,18 @@
         </div>
     </section>
 
-    <!-- Decorative Gold Divider -->
+    <!-- Gold Divider -->
     <div class="divider-container">
         <hr class="gold-divider">
     </div>
 
-
-    <!-- Displaying Booking Info Section -->
+    <!-- Displaying Booking Info -->
     <section id="reservation-display-section" class="reservation-dashboard hidden">
         <div class="container">
             <div class="dashboard-grid">
 
-                <!-- Box 1: Upcoming Reservations (Dynamic Container) -->
-                <div class="dashboard-card" id="bookings-list-container"
-                    style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Upcoming Reservations -->
+                <div class="dashboard-card" id="bookings-list-container">
                     <h3>Upcoming Reservations</h3>
                 </div>
 
@@ -91,16 +107,15 @@
                     <div class="voucher-info"></div>
 
                     <button class="purchase-vouchers-btn" id="purchase-vouchers-btn">Purchase Vouchers</button>
-                    <button class="purchase-vouchers-btn" id="view-vouchers-btn" style="margin-top: 25px;">View Purchased Vouchers</button>
+                    <button class="purchase-vouchers-btn" id="view-vouchers-btn">View Purchased Vouchers</button>
 
-                    <!-- === THE VOUCHER MODAL (Hidden by Default) === -->
+                    <!-- THE VOUCHER -->
                     <div id="voucher-list-modal" class="modal hidden">
                         <div class="modal-content">
                             <span class="close-voucher-modal">&times;</span>
-                            <h3 style="text-align: center; color: var(--old-paris-night); margin-bottom: 20px;">
-                                Purchased Vouchers</h3>
+                            <h3 class="voucher-modal-title">Purchased Vouchers</h3>
 
-                            <!-- Vouchers will be injected here by jQuery -->
+                            <!-- Vouchers injected -->
                             <div id="modal-vouchers-container"></div>
                         </div>
                     </div>
@@ -110,7 +125,7 @@
         </div>
     </section>
 
-    <!-- The Pop-Up Modal (Unchanged) -->
+    <!-- The Pop-Up -->
     <div id="booking-modal" class="modal-overlay hidden">
         <div class="modal-content dashboard-card">
             <span class="close-modal">&times;</span>
@@ -124,8 +139,7 @@
                     <li><strong>Date:</strong> <span id="modal-date"></span></li>
                     <li><strong>Time:</strong> <span id="modal-time"></span></li>
                 </ul>
-                <button id="btn-edit-booking" class="legacy-btn" style="margin-top: 25px; width: 100%;">Edit
-                    Booking</button>
+                <button id="btn-edit-booking" class="legacy-btn">Edit Booking</button>
             </div>
 
             <!-- Edit Mode -->
@@ -143,16 +157,16 @@
                     <input type="time" id="edit-time" required>
                 </div>
 
-                <!-- Hidden input to track WHICH booking we are editing -->
+                <!-- Hidden input -->
                 <input type="hidden" id="edit-booking-id">
                 <input type="hidden" id="edit-storage-key">
 
-                <button type="submit" class="legacy-btn" style="margin-top: 20px; width: 100%;">Save Changes</button>
+                <button type="submit" class="legacy-btn">Save Changes</button>
             </form>
         </div>
     </div>
 
-    <!-- Decorative Gold Divider -->
+    <!-- Gold Divider -->
     <div class="divider-container">
         <hr class="gold-divider">
     </div>
@@ -160,36 +174,25 @@
     <!-- Gallery Section -->
     <section id="gallery" class="gallery-section">
         <div class="ds-gallery-wrapper">
-
             <div class="ds-slider-window">
                 <div class="ds-slider-track" id="ds-track">
-                    <div class="ds-slide"><img src="../Resources/Gallery/Black Truffle Soufflé.png"
-                            alt="Black Truffle Soufflé"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Foie Gras Poêlé.png"
-                            alt="Blinis with Foie Gras Poêlé"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Oeufs en Meurette.png"
-                            alt="Blinis with Oeufs en Meurette"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Boeuf Bourguignon.png" alt="Boeuf Bourguignon">
-                    </div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Coquilles St. Jacques.png"
-                            alt="Coquilles St. Jacques"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Black Truffle Soufflé.png" alt="Black Truffle Soufflé"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Foie Gras Poêlé.png" alt="Blinis with Foie Gras Poêlé"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Blinis with Oeufs en Meurette.png" alt="Blinis with Oeufs en Meurette"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Boeuf Bourguignon.png" alt="Boeuf Bourguignon"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Coquilles St. Jacques.png" alt="Coquilles St. Jacques"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Croquembouche.png" alt="Croquembouche"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Duck Confit.png" alt="Duck Confit"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Entremet.png" alt="Entremet"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Escargots de Bourgogne.png"
-                            alt="Escargots de Bourgogne"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/French Onion Soup.png" alt="French Onion Soup">
-                    </div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Escargots de Bourgogne.png" alt="Escargots de Bourgogne"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/French Onion Soup.png" alt="French Onion Soup"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Lobster Bisque.png" alt="Lobster Bisque"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Mille-feuille.png" alt="Mille-feuille"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Opera Cake.png" alt="Opera Cake"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Pork Pâté en Croûte.png"
-                            alt="Pork Pâté en Croûte"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Pork Pâté en Croûte.png" alt="Pork Pâté en Croûte"></div>
                     <div class="ds-slide"><img src="../Resources/Gallery/Ratatouille.png" alt="Ratatouille"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Salade de Chèvre Chaud.png"
-                            alt="Salade de Chèvre Chaud"></div>
-                    <div class="ds-slide"><img src="../Resources/Gallery/Smoked Salmon and Caviar.png"
-                            alt="Smoked Salmon and Caviar"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Salade de Chèvre Chaud.png" alt="Salade de Chèvre Chaud"></div>
+                    <div class="ds-slide"><img src="../Resources/Gallery/Smoked Salmon and Caviar.png" alt="Smoked Salmon and Caviar"></div>
                 </div>
             </div>
 
@@ -201,7 +204,7 @@
         </div>
     </section>
 
-    <!-- Icon Container (Place this right ABOVE the footer) -->
+    <!-- Rat Icon -->
     <div class="footer-icon-wrapper container">
         <img src="../Resources/Rat Icon.png" alt="Remy Silhouette" class="remy-footer-icon">
     </div>
@@ -235,7 +238,7 @@
                         </svg>
                     </a>
 
-                    <!-- X (Twitter) Icon -->
+                    <!-- X Icon -->
                     <a href="#" aria-label="X (formerly Twitter)">
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
                             <path fill="currentColor"
@@ -256,12 +259,10 @@
         </div>
     </footer>
 
-
-    <!-- 1. Ensure jQuery is loaded first -->
     <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-
     <script src="../JS/Home_Page.js"></script>
     <script src="../JS/Gallery.js"></script>
+    <script src="../JS/Dark_Ligth_Mode.js"></script>
 </body>
 
 </html>
